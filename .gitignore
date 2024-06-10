@@ -1,0 +1,9 @@
+.vscode/
+*.out
+*.a
+*.o
+temp/
+obj/
+cub3D
+valgrind*
+suppressions.supp
