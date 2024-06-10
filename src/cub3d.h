@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/10 17:06:03 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/10 20:00:10 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,16 @@
 # define WIDTH 1200
 # define HEIGHT 800
 
+typedef struct s_player
+{
+	double	pos_x;
+	double	pos_y;
+	double	dir_x;
+	double	dir_y;
+	double	plane_x;
+	double	plane_y;
+}	t_player;
+
 typedef struct s_cube
 {
 	mlx_t		*mlx;
@@ -32,6 +42,15 @@ typedef struct s_cube
 	char		**map;
 	int			map_width;
 	int			map_height;
+	t_player	*pc;
 }	t_cube;
+
+void	clean_and_exit(t_cube *cube, int code, char *err_msg);
+
+void	run_game(t_cube *cube);
+
+// parser
+void	parse_map(t_cube *cube, char *filepath);
+void	find_pc(t_cube *cube, t_player *pc);
 
 #endif

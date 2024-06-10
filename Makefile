@@ -12,12 +12,12 @@ HEADERS	:= -I $(MLX_DIR)/include/MLX42 -I $(LIBFT_DIR)
 LIBS	:= $(LIBFT_FULL) $(MLX_FULL) -ldl -lglfw -pthread -lm
 
 OBJ_DIR = obj
-SRC_DIRS = src
+SRC_DIRS = src src/parser
 
 vpath %.c $(SRC_DIRS)
 vpath %.h $(SRC_DIRS) $(LIBFT_DIR) $(MLX_DIR)
 
-SOURCES = main.c
+SOURCES = main.c game.c map_parsing.c player_init.c
 
 OBJECTS = $(addprefix $(OBJ_DIR)/, $(SOURCES:.c=.o))
 
