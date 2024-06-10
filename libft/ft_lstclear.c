@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/10/17 19:25:09 by alpetukh      #+#    #+#                 */
-/*   Updated: 2023/10/17 19:40:24 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/10 17:33:31 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ void	ft_lstclear(t_list **lst, void (*del)(void *))
 	t_list	*node;
 	t_list	*next_node;
 
+	if (*lst == NULL)
+		return ;
 	node = *lst;
 	while (node != NULL)
 	{
