@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/10 16:33:41 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/10 17:06:03 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,5 +24,14 @@
 
 # define WIDTH 1200
 # define HEIGHT 800
+
+typedef struct s_cube
+{
+	mlx_t		*mlx;
+	mlx_image_t	*image;
+	char		**map;
+	int			map_width;
+	int			map_height;
+}	t_cube;
 
 #endif
