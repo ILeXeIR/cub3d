@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/11 17:26:14 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/11 18:13:57 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ int	get_color(t_cube *cube, int y, int start_stop[2], int side)
 	return (0x0066CCFF);
 }
 
-void	test_draw_picture(void *param)
+void	draw_screen(void *param)
 {
 	t_cube		*cube;
 	uint32_t	x_y[2];
@@ -109,6 +109,7 @@ void	test_draw_picture(void *param)
 		}
 		x_y[X]++;
 	}
+	draw_minimap(cube);
 }
 
 void	run_game(t_cube *cube)
@@ -122,7 +123,7 @@ void	run_game(t_cube *cube)
 	if (mlx_image_to_window(cube->mlx, cube->image, 0, 0) == -1)
 		clean_and_exit(cube, 2, "Error\nmlx_image_to_window");
 	mlx_loop_hook(cube->mlx, &handle_keys, cube);
-	mlx_loop_hook(cube->mlx, &test_draw_picture, cube);
+	mlx_loop_hook(cube->mlx, &draw_screen, cube);
 	mlx_loop(cube->mlx);
 	mlx_terminate(cube->mlx);
 }

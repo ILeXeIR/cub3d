@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/11 16:35:50 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/11 18:14:43 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,5 +74,8 @@ double	test_ray(t_cube *cube, uint32_t x, int *side);
 void	parse_map(t_cube *cube, char *filepath);
 int		get_details(t_cube *cube, t_list **map_strings, int *num);
 void	find_pc(t_cube *cube, t_player *pc);
+
+// minimap
+void	draw_minimap(t_cube *cube);
 
 #endif
