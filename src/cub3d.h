@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   cub3d.h                                            :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/10 20:25:37 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/11 15:37:02 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,25 @@
 
 # define WIDTH 1200
 # define HEIGHT 800
+# define SPEED 0.05
+# define X 0
+# define Y 1
+
+typedef struct s_math
+{
+	double	camera_x;
+	double	ray_dir[2];
+	double	delta_dist[2];
+	double	side_dist[2];
+	int		map[2];
+	int		step[2];
+}	t_math;
+
+typedef struct s_style
+{
+	mlx_image_t	*dir[4];
+	int			fc[2][3];
+}	t_style;
 
 typedef struct s_player
 {
@@ -43,14 +62,17 @@ typedef struct s_cube
 	int			map_width;
 	int			map_height;
 	t_player	*pc;
+	t_style		style;
 }	t_cube;
 
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);
 
 void	run_game(t_cube *cube);
+int		test_ray(t_cube *cube, uint32_t x);
 
 // parser
 void	parse_map(t_cube *cube, char *filepath);
+int		get_details(t_cube *cube, t_list **map_strings, int *num);
 void	find_pc(t_cube *cube, t_player *pc);
 
 #endif

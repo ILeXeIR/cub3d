@@ -1,16 +1,39 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   game.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/10 19:59:05 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   game.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/11 15:50:22 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+void	move_player(t_cube *cube, double dir_x, double dir_y)
+{
+	cube->pc->pos_x += (dir_x * cube->pc->plane_x * SPEED);
+	cube->pc->pos_y += (dir_y * cube->pc->plane_y * SPEED);
+	//printf("pos: %f %f\n", cube->pc->pos_x, cube->pc->pos_y);
+}
+
+void	rotate_camera(t_cube *cube, double rot)
+{
+	double	plane_x;
+	double	dir_x;
+	
+	plane_x = cube->pc->plane_x * cos(rot) - cube->pc->plane_y * sin(rot);
+	cube->pc->plane_y = cube->pc->plane_x * sin(rot)
+		+ cube->pc->plane_y* cos(rot);
+	dir_x = cube->pc->dir_x * cos(rot) - cube->pc->dir_y * sin(rot);
+	cube->pc->dir_y = cube->pc->dir_x * sin(rot)
+		+ cube->pc->dir_y * cos(rot);
+	cube->pc->plane_x = plane_x;
+	cube->pc->dir_x = dir_x;
+	//printf("%f %f %f %f\n", cube->pc->dir_y, cube->pc->dir_x, cube->pc->plane_y, cube->pc->plane_x);
+}
 
 void	handle_keys(void *param)
 {
@@ -19,6 +42,18 @@ void	handle_keys(void *param)
 	cube = param;
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_ESCAPE))
 		mlx_close_window(cube->mlx);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_W))
+		move_player(cube, 1, 0);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_A))
+		move_player(cube, 0, -1);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_S))
+		move_player(cube, -1, 0);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_D))
+		move_player(cube, 0, 1);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_RIGHT))
+		rotate_camera(cube, SPEED);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_LEFT))
+		rotate_camera(cube, -(SPEED));
 }
 
 void	test_draw_picture(void *param)
@@ -33,6 +68,7 @@ void	test_draw_picture(void *param)
 	while (x < cube->image->width)
 	{
 		y = 0;
+		test_ray(cube, x);
 		while (y < cube->image->height)
 		{
 			if (x < cube->image->width / 2)

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   map_parsing.c                                      :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 19:34:46 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/10 20:00:28 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   map_parsing.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:34:46 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/11 12:53:09 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,25 @@ static int	create_map(t_cube *cube, t_list *map_strings, int len)
 	return (0);
 }
 
+void	skip_empty_space(t_list **map_strings, int *num)
+{
+	char	*str;
+	int		i;
+
+	while (*map_strings)
+	{
+		i = 0;
+		if (*map_strings && (*map_strings)->content)
+			str = (*map_strings)->content;
+		while (str[i] && str[i] != '1')
+			i++;
+		if (str[i] == '1')
+			return ;
+		*map_strings = (*map_strings)->next;
+		(*num)--;
+	}
+}
+
 void	parse_map(t_cube *cube, char *filepath)
 {
 	int		fd;
@@ -74,6 +93,11 @@ void	parse_map(t_cube *cube, char *filepath)
 	close(fd);
 	if (map_strings == NULL)
 		clean_and_exit(cube, 1, "Error\nget_map_strings");
+	if (get_details(cube, &map_strings, &num))
+		clean_and_exit(cube, 1, "Error\ndetails");
+	skip_empty_space(&map_strings, &num);
+	if (!map_strings)
+		clean_and_exit(cube, 1, "Error\nno map");
 	num = create_map(cube, map_strings, num);
 	ft_lstclear(&map_strings, &free);
 	if (num == 1)
