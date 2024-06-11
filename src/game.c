@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/11 15:50:22 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/11 16:37:38 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,19 +62,39 @@ void	test_draw_picture(void *param)
 	uint32_t	x;
 	uint32_t	y;
 	uint32_t	color;
+	double		wall;
+	int			draw_start;
+	int			draw_stop;
+	int			side;
 
 	cube = param;
+	side = 0;
 	x = 0;
 	while (x < cube->image->width)
 	{
 		y = 0;
-		test_ray(cube, x);
+		wall = test_ray(cube, x, &side);
+		if (wall != 0)
+			wall = (int)(cube->image->height / wall);
+		draw_start = -wall / 2 + cube->image->height / 2;
+		if (draw_start < 0)
+			draw_start = 0;
+		draw_stop = wall / 2 + cube->image->height / 2;
+		if (draw_stop >= (int)cube->image->height)
+			draw_stop = cube->image->height - 1;
 		while (y < cube->image->height)
 		{
-			if (x < cube->image->width / 2)
-				color = 0xFFFFFFFF;
+			if (y < ((cube->image->height / 2) - draw_start))
+				color = 0x00CCFF33;
+			else if (y > ((cube->image->height / 2) + -(draw_stop)))
+				color = 0x0000FF00;
 			else
-				color = 0x000000FF;
+			{
+				if (side == 0)
+					color = 0x006633FF;
+				else
+					color = 0x0066CCFF;
+			}
 			mlx_put_pixel(cube->image, x, y, color);
 			y++;
 		}
