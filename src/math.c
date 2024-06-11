@@ -6,28 +6,19 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 15:29:04 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/11 16:36:51 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/11 17:23:35 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	ray_pos_dir(t_math *m, t_cube *cube, uint32_t x)
-{
-	m->map[X] = (int)cube->pc->pos_x;
-	m->map[Y] = (int)cube->pc->pos_y;
-	m->camera_x = 2 * x / (double)cube->image->width - 1;
-	m->ray_dir[X] = cube->pc->dir_x + cube->pc->plane_x * m->camera_x;
-	m->ray_dir[Y] = cube->pc->dir_y + cube->pc->plane_y * m->camera_x;
-}
-
-void	length_till_wall(t_math *m)
+void	set_delta_dist(t_math *m)
 {
 	if (m->ray_dir[X] == 0)
 		m->delta_dist[X] = 1e30;
 	else
 	{
-		if (m->ray_dir[X] < 0) 
+		if (m->ray_dir[X] < 0)
 			m->delta_dist[X] = -1 / m->ray_dir[X];
 		else
 			m->delta_dist[X] = 1 / m->ray_dir[X];
@@ -43,7 +34,7 @@ void	length_till_wall(t_math *m)
 	}
 }
 
-void	calculate_step(t_math *m, double pos_x, double pos_y)
+void	find_next_line(t_math *m, double pos_x, double pos_y)
 {
 	if (m->ray_dir[X] < 0)
 	{
@@ -67,30 +58,36 @@ void	calculate_step(t_math *m, double pos_x, double pos_y)
 	}
 }
 
+int	find_wall(t_math *m)
+{
+	if (m->side_dist[X] < m->side_dist[Y])
+	{
+		m->map[X] += m->step[X];
+		return (0);
+	}
+	m->side_dist[Y] += m->delta_dist[Y];
+	m->map[Y] += m->step[Y];
+	return (1);
+}
+
 double	test_ray(t_cube *cube, uint32_t x, int *side)
 {
 	t_math	m;
 	int		hit;
 	double	wall_dist;
 
-	ray_pos_dir(&m, cube, x);
-	length_till_wall(&m);
-	calculate_step(&m, cube->pc->pos_x, cube->pc->pos_y);
+	m.map[X] = (int)cube->pc->pos_x;
+	m.map[Y] = (int)cube->pc->pos_y;
+	m.camera_x = 2 * x / (double)cube->image->width - 1;
+	m.ray_dir[X] = cube->pc->dir_x + cube->pc->plane_x * m.camera_x;
+	m.ray_dir[Y] = cube->pc->dir_y + cube->pc->plane_y * m.camera_x;
+	set_delta_dist(&m);
+	find_next_line(&m, cube->pc->pos_x, cube->pc->pos_y);
 	hit = 0;
 	while (hit == 0)
 	{
-		if (m.side_dist[X] < m.side_dist[Y])
-		{
-			m.map[X] += m.step[X];
-			*side = 0;
-		}
-		else
-		{
-			m.side_dist[Y] += m.delta_dist[Y];
-			m.map[Y] += m.step[Y];
-			*side = 1;
-		}
-		if (cube->map[m.map[X]][m.map[Y]] == '1')
+		*side = find_wall(&m);
+		if (cube->map[m.map[X]][m.map[Y]] != '0')
 			hit = 1;
 	}
 	if (*side == 0)

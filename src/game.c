@@ -6,33 +6,44 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/11 16:51:45 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/11 17:26:14 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	move_player(t_cube *cube, double dir_x, double dir_y)
+void	move_player(t_cube *cube, double move_x, double move_y)
 {
-	cube->pc->pos_x += (dir_x * cube->pc->plane_x * SPEED);
-	cube->pc->pos_y += (dir_y * cube->pc->plane_y * SPEED);
-	//printf("pos: %f %f\n", cube->pc->pos_x, cube->pc->pos_y);
+	int	x_new;
+	int	y_new;
+	int	x_pos;
+	int	y_pos;
+
+	x_pos = cube->pc->pos_x;
+	y_pos = cube->pc->pos_y;
+	x_new = cube->pc->pos_x - move_x * SPEED;
+	y_new = cube->pc->pos_y - move_y * SPEED;
+	if (cube->map[x_new][x_pos] == '0')
+		cube->pc->pos_x -= (move_x * SPEED);
+	if (cube->map[y_pos][y_new] == '0')
+		cube->pc->pos_y -= (move_y * SPEED);
+	printf("x: %f y: %f dirx: %f diry: %f planex: %f planey: %f\n", cube->pc->pos_x, cube->pc->pos_y, cube->pc->dir_x, cube->pc->dir_y, cube->pc->plane_x, cube->pc->plane_y);
 }
 
 void	rotate_camera(t_cube *cube, double rot)
 {
 	double	plane_x;
 	double	dir_x;
-	
+
 	plane_x = cube->pc->plane_x * cos(rot) - cube->pc->plane_y * sin(rot);
-	cube->pc->plane_y = cube->pc->plane_x * sin(rot)
-		+ cube->pc->plane_y* cos(rot);
+	cube->pc->plane_y = cube->pc->plane_x * sin(rot) \
+		+ cube->pc->plane_y * cos(rot);
 	dir_x = cube->pc->dir_x * cos(rot) - cube->pc->dir_y * sin(rot);
 	cube->pc->dir_y = cube->pc->dir_x * sin(rot)
 		+ cube->pc->dir_y * cos(rot);
 	cube->pc->plane_x = plane_x;
 	cube->pc->dir_x = dir_x;
-	//printf("%f %f %f %f\n", cube->pc->dir_y, cube->pc->dir_x, cube->pc->plane_y, cube->pc->plane_x);
+	printf("x: %f y: %f dirx: %f diry: %f planex: %f planey: %f\n", cube->pc->pos_x, cube->pc->pos_y, cube->pc->dir_x, cube->pc->dir_y, cube->pc->plane_x, cube->pc->plane_y);
 }
 
 void	handle_keys(void *param)
@@ -56,11 +67,15 @@ void	handle_keys(void *param)
 		rotate_camera(cube, -(SPEED));
 }
 
-int	get_color(int y, int draw_start, int draw_stop, int side)
+int	get_color(t_cube *cube, int y, int start_stop[2], int side)
 {
-	if (y < (draw_start))
+	if (start_stop[0] < 0)
+		start_stop[0] = 0;
+	if (start_stop[1] >= (int)cube->image->height)
+		start_stop[1] = cube->image->height - 1;
+	if (y < (start_stop[0]))
 		return (0x00CCFF33);
-	else if (y > (draw_stop))
+	else if (y > (start_stop[1]))
 		return (0x0000FF00);
 	if (side == 0)
 		return (0x006633FF);
@@ -70,36 +85,29 @@ int	get_color(int y, int draw_start, int draw_stop, int side)
 void	test_draw_picture(void *param)
 {
 	t_cube		*cube;
-	uint32_t	x;
-	uint32_t	y;
-	uint32_t	color;
+	uint32_t	x_y[2];
 	double		wall;
-	int			draw_start;
-	int			draw_stop;
+	int			start_stop[2];
 	int			side;
 
 	cube = param;
 	side = 0;
-	x = 0;
-	while (x < cube->image->width)
+	x_y[X] = 0;
+	while (x_y[X] < cube->image->width)
 	{
-		y = 0;
-		wall = test_ray(cube, x, &side);
+		x_y[Y] = 0;
+		wall = test_ray(cube, x_y[X], &side);
 		if (wall != 0)
 			wall = (int)(cube->image->height / wall);
-		draw_start = -wall / 2 + cube->image->height / 2;
-		if (draw_start < 0)
-			draw_start = 0;
-		draw_stop = wall / 2 + cube->image->height / 2;
-		if (draw_stop >= (int)cube->image->height)
-			draw_stop = cube->image->height - 1;
-		while (y < cube->image->height)
+		start_stop[0] = -wall / 2 + cube->image->height / 2;
+		start_stop[1] = wall / 2 + cube->image->height / 2;
+		while (x_y[Y] < cube->image->height)
 		{
-			color = get_color(y, draw_start, draw_stop, side);
-			mlx_put_pixel(cube->image, x, y, color);
-			y++;
+			mlx_put_pixel(cube->image, x_y[X], x_y[Y],
+				get_color(cube, x_y[Y], start_stop, side));
+			x_y[Y]++;
 		}
-		x++;
+		x_y[X]++;
 	}
 }
 
