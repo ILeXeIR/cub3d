@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/11 16:37:38 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/11 16:51:45 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,17 @@ void	handle_keys(void *param)
 		rotate_camera(cube, -(SPEED));
 }
 
+int	get_color(int y, int draw_start, int draw_stop, int side)
+{
+	if (y < (draw_start))
+		return (0x00CCFF33);
+	else if (y > (draw_stop))
+		return (0x0000FF00);
+	if (side == 0)
+		return (0x006633FF);
+	return (0x0066CCFF);
+}
+
 void	test_draw_picture(void *param)
 {
 	t_cube		*cube;
@@ -84,17 +95,7 @@ void	test_draw_picture(void *param)
 			draw_stop = cube->image->height - 1;
 		while (y < cube->image->height)
 		{
-			if (y < ((cube->image->height / 2) - draw_start))
-				color = 0x00CCFF33;
-			else if (y > ((cube->image->height / 2) + -(draw_stop)))
-				color = 0x0000FF00;
-			else
-			{
-				if (side == 0)
-					color = 0x006633FF;
-				else
-					color = 0x0066CCFF;
-			}
+			color = get_color(y, draw_start, draw_stop, side);
 			mlx_put_pixel(cube->image, x, y, color);
 			y++;
 		}
