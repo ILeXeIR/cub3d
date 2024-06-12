@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/12 20:15:00 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/12 21:32:33 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,5 +69,13 @@ void	run_game(t_cube *cube);
 // parser
 void	parse_map(t_cube *cube, char *filepath);
 void	find_pc(t_cube *cube, t_player *pc);
+
+int		set_one_attribute(t_cube *cube, char **line_ptr, char *attr_is_set);
+
+int32_t	get_color(int32_t r, int32_t g, int32_t b, int32_t a);
+t_bool	is_empty_string(char *line);
+void	skip_empty_strings(char **line, int fd);
+
+t_bool	is_valid_image(char *path);
 
 #endif

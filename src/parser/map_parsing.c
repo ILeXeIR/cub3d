@@ -6,36 +6,11 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 19:34:46 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/12 21:00:24 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/12 21:42:42 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
-
-int32_t	get_color(int32_t r, int32_t g, int32_t b, int32_t a)
-{
-	return (r << 24 | g << 16 | b << 8 | a);
-}
-
-t_bool	is_empty_string(char *line)
-{
-	while (*line == ' ')
-		line++;
-	if (*line == '\n' || *line == '\0')
-		return (TRUE);
-	return (FALSE);
-}
-
-void	skip_empty_strings(char **line, int fd)
-{
-	while (*line != NULL)
-	{
-		if (is_empty_string(*line) == FALSE)
-			break ;
-		free(*line);
-		*line = get_next_line(fd);
-	}
-}
 
 int	add_map_string(t_list **map_strings, char *line, int *len)
 {
@@ -104,112 +79,6 @@ int	add_map_string(t_list **map_strings, char *line, int *len)
 // 	}
 // 	return (NULL);
 // }
-
-int	find_attr_type(char *line)
-{
-	const char	attrs[6][3] = {"NO\0", "SO\0", "WE\0", "EA\0", "F\0", "C\0"};
-	int			type;
-
-	type = 0;
-	while (type < 6)
-	{
-		if (ft_strncmp(line, attrs[type], ft_strlen(attrs[type])) == 0)
-			return (type);
-		type++;
-	}
-	return (-1);
-}
-
-t_bool	is_valid_image(char *path)
-{
-	if (path == NULL || *path == '\0')
-		return (FALSE);
-	return (TRUE);
-}
-
-int	set_wall_texture(t_cube *cube, char *line, int type)
-{
-	char	*path;
-
-	path = ft_strtrim(line, " \n");
-	if (is_valid_image(path) == FALSE)
-	{
-		if (path != NULL)
-			free(path);
-		return (-1);
-	}
-	cube->textures[type] = path;
-	return (type);
-}
-
-int	parse_colors(char *line, int colors[3])
-{
-	int	i;
-	int	num;
-
-	i = 0;
-	while (i < 3)
-	{
-		num = 0;
-		while (*line == ' ')
-			line++;
-		if (ft_isdigit(*line) == 0)
-			return (-1);
-		while (ft_isdigit(*line) > 0 && num < 256)
-		{
-			num = num * 10 + (*line - '0');
-			line++;
-		}
-		if (num > 255 || (i < 2 && *line != ','))
-			return (-1);
-		if (i < 2 && *line == ',')
-			line++;
-		colors[i++] = num;
-	}
-	while (*line == ' ')
-		line++;
-	if (*line != '\n')
-		return (-1);
-	return (0);
-}
-
-
-int	set_color_attr(t_cube *cube, char *line, int type)
-{
-	int	colors[3];
-
-	if (parse_colors(line, colors) == -1)
-		return (-1);
-	if (type == 4)
-		cube->floor_color = get_color(colors[0], colors[1], colors[2], 255);
-	else
-		cube->ceiling_color = get_color(colors[0], colors[1], colors[2], 255);
-	return (type);
-}
-
-int	set_one_attribute(t_cube *cube, char **line_ptr, char *attr_is_set)
-{
-	char	*line;
-	int		type;
-
-	if (*line_ptr == NULL)
-		return (1);
-	line = *line_ptr;
-	while (*line == ' ')
-		line++;
-	type = find_attr_type(line);
-	if (attr_is_set[type] == '1')
-		type = -1;
-	if (type >= 0 && type <= 3)
-		type = set_wall_texture(cube, line + 2, type);
-	else if (type > 3)
-		type = set_color_attr(cube, line + 1, type);
-	free(*line_ptr);
-	if (type == -1)
-		return (1);
-	attr_is_set[type] = '1';
-	return (0);
-}
 
 char	*get_map_attributes(t_cube *cube, int fd, char **line)
 {
