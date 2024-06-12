@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/11 18:06:39 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/12 20:15:00 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,12 @@
 
 # define WIDTH 1200
 # define HEIGHT 800
+
+typedef enum e_bool
+{
+	FALSE = 0,
+	TRUE = 1
+}	t_bool;
 
 typedef enum e_directions
 {
@@ -51,6 +57,9 @@ typedef struct s_cube
 	int			map_width;
 	int			map_height;
 	t_player	*pc;
+	char		*textures[4];
+	int			floor_color;
+	int			ceiling_color;
 }	t_cube;
 
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);
