@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/11 18:14:43 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/12 08:02:15 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ typedef struct s_cube
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);
 
 void	run_game(t_cube *cube);
-double	test_ray(t_cube *cube, uint32_t x, int *side);
+double	raycasting(t_cube *cube, uint32_t x, int *side);
 
 // parser
 void	parse_map(t_cube *cube, char *filepath);
@@ -77,5 +77,12 @@ void	find_pc(t_cube *cube, t_player *pc);
 
 // minimap
 void	draw_minimap(t_cube *cube);
+
+// keys
+void	move_a(t_cube *cube);
+void	move_w(t_cube *cube);
+void	move_s(t_cube *cube);
+void	move_d(t_cube *cube);
+void	rotate_camera(t_cube *cube, double rot);
 
 #endif

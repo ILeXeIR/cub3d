@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 15:29:04 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/11 17:23:35 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/12 07:33:53 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	find_wall(t_math *m)
 	return (1);
 }
 
-double	test_ray(t_cube *cube, uint32_t x, int *side)
+double	raycasting(t_cube *cube, uint32_t x, int *side)
 {
 	t_math	m;
 	int		hit;
