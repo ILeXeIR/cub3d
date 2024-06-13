@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 15:29:04 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/12 07:33:53 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/13 15:30:40 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ void	find_next_line(t_math *m, double pos_x, double pos_y)
 	else
 	{
 		m->step[Y] = 1;
-		m->side_dist[X] = (m->map[X] + 1.0 - pos_y) * m->delta_dist[X];
+		m->side_dist[X] = (m->map[X] + 1.0 - pos_x) * m->delta_dist[X];
 	}
 	if (m->ray_dir[Y] < 0)
 	{
@@ -62,6 +62,7 @@ int	find_wall(t_math *m)
 {
 	if (m->side_dist[X] < m->side_dist[Y])
 	{
+		m->side_dist[X] += m->delta_dist[X];
 		m->map[X] += m->step[X];
 		return (0);
 	}
