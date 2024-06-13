@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/13 14:58:39 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/13 17:15:08 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,20 @@
 # define Y 1
 # define MM_PIXEL 25
 
+typedef enum e_bool
+{
+	FALSE = 0,
+	TRUE = 1
+}	t_bool;
+
+typedef enum e_directions
+{
+	NORTH = 0,
+	SOUTH = 1,
+	WEST = 2,
+	EAST = 3
+}	t_directions;
+
 typedef struct s_math
 {
 	double	camera_x;
@@ -38,12 +52,6 @@ typedef struct s_math
 	int		map[2];
 	int		step[2];
 }	t_math;
-
-typedef struct s_style
-{
-	mlx_image_t	*dir[4];
-	int			fc[2][3];
-}	t_style;
 
 typedef struct s_player
 {
@@ -63,7 +71,9 @@ typedef struct s_cube
 	int			map_width;
 	int			map_height;
 	t_player	*pc;
-	t_style		style;
+	char		*textures[4];
+	int			floor_color;
+	int			ceiling_color;
 }	t_cube;
 
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);
@@ -75,6 +85,14 @@ double	raycasting(t_cube *cube, uint32_t x, int *side);
 void	parse_map(t_cube *cube, char *filepath);
 int		get_details(t_cube *cube, t_list **map_strings, int *num);
 void	find_pc(t_cube *cube, t_player *pc);
+
+int		set_one_attribute(t_cube *cube, char **line_ptr, char *attr_is_set);
+
+int32_t	get_color_parser(int32_t r, int32_t g, int32_t b, int32_t a);
+t_bool	is_empty_string(char *line);
+void	skip_empty_strings(char **line, int fd);
+
+t_bool	is_valid_image(char *path);
 
 // minimap
 void	draw_minimap(t_cube *cube);
