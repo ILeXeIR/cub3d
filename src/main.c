@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/10 16:31:45 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/13 17:15:13 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   main.c                                             :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/10 16:31:45 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/13 19:09:51 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,8 +54,8 @@ int	main(int argc, char *argv[])
 	ft_bzero(&cube, sizeof(cube));
 	if (argc != 2)
 		clean_and_exit(&cube, 1, "Error\nOne argument 'filepath' required");
+	cube.pc = &pc;
 	parse_map(&cube, argv[1]);
-	find_pc(&cube, &pc);
 	run_game(&cube);
 	clean_and_exit(&cube, 0, NULL);
 	return (0);

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   cub3d.h                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/13 17:15:08 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   cub3d.h                                            :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/13 19:08:18 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,12 +55,12 @@ typedef struct s_math
 
 typedef struct s_player
 {
-	double			pos_x;
-	double			pos_y;
-	double			dir_x;
-	double			dir_y;
-	double			plane_x;
-	double			plane_y;
+	double	pos_x;
+	double	pos_y;
+	double	dir_x;
+	double	dir_y;
+	double	plane_x;
+	double	plane_y;
 }	t_player;
 
 typedef struct s_cube
@@ -83,14 +83,17 @@ double	raycasting(t_cube *cube, uint32_t x, int *side);
 
 // parser
 void	parse_map(t_cube *cube, char *filepath);
-int		get_details(t_cube *cube, t_list **map_strings, int *num);
-void	find_pc(t_cube *cube, t_player *pc);
+char	*find_pc(t_cube *cube, t_player *pc);
 
 int		set_one_attribute(t_cube *cube, char **line_ptr, char *attr_is_set);
 
 int32_t	get_color_parser(int32_t r, int32_t g, int32_t b, int32_t a);
 t_bool	is_empty_string(char *line);
 void	skip_empty_strings(char **line, int fd);
+
+char	*create_map(t_cube *cube, t_list *map_strings);
+char	*get_map_strings(int fd, t_list **map_strings, t_cube *cube,
+			char **line);
 
 t_bool	is_valid_image(char *path);
 

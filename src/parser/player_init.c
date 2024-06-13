@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   player_init.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/10 19:35:30 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/13 13:42:52 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   player_init.c                                      :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/10 19:35:30 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/13 19:10:39 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,25 +40,29 @@ void	init_pc(t_player *pc, int x, int y, int dir)
 	// printf("x: %f, y: %f\ndir_x: %f, dir_y: %f\nplane_x: %f, plane_y %f\n", pc->pos_x, pc->pos_y, pc->dir_x, pc->dir_y, pc->plane_x, pc->plane_y);
 }
 
-void	find_pc(t_cube *cube, t_player *pc)
+char	*find_pc(t_cube *cube, t_player *pc)
 {
 	int	x;
 	int	y;
 	int	dir;
 
-	cube->pc = pc;
-	x = 0;
-	while (++x < cube->map_width - 1)
+	pc->pos_x = 0;
+	x = -1;
+	while (++x < cube->map_width)
 	{
-		y = 0;
-		while (++y < cube->map_height - 1)
+		y = -1;
+		while (++y < cube->map_height)
 		{
 			dir = get_char_index("NSWE", cube->map[y][x]);
 			if (dir == -1)
 				continue ;
+			if (pc->pos_x != 0)
+				return ("Error\nSeveral players on the map");
 			init_pc(pc, x, y, dir);
 			cube->map[y][x] = '0';
-			return ;
 		}
 	}
+	if (pc->pos_x == 0)
+		return ("Error\nNo player on the map");
+	return (NULL);
 }
