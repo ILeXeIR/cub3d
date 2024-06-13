@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 18:13:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/13 13:41:30 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/13 15:24:18 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,39 @@ void	draw_square(t_cube *cube, int start_i, int start_j, int color)
 	}
 }
 
+void	draw_line(t_cube *cube, int start_j, int start_i, int color)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < 5)
+	{
+		j = 0;
+		while(j < 5)
+		{
+			mlx_put_pixel(cube->image, start_j + i, start_i + j, color);
+			j++;
+		}
+		i++;
+	}
+}
+
+void	draw_player(t_cube *cube, int start_i, int start_j, int color)
+{
+	int	line;
+	
+	line = 0;
+	draw_line(cube, start_i, start_j, 0xFF0000FF);
+	while (line < 20)
+	{
+		start_j += cube->pc->dir_y;
+		start_i += cube->pc->dir_x;
+		draw_line(cube, start_i, start_j, color);
+		line++;
+	}
+}
+
 void	draw_minimap(t_cube *cube)
 {
 	int	color;
@@ -57,8 +90,5 @@ void	draw_minimap(t_cube *cube)
 		}
 		x++;
 	}
-	// draw_square(cube, (cube->pc->pos_x - 0.5) * 25,
-	// 	(cube->pc->pos_y - 0.5) * 25, 0x00660066);
-	mlx_image_to_window(cube->mlx, cube->pc->img, (cube->pc->pos_x - 0.5)
-		* MM_PIXEL, (cube->pc->pos_y - 0.5) * MM_PIXEL);
+	draw_player(cube, cube->pc->pos_x * MM_PIXEL, cube->pc->pos_y * MM_PIXEL, 0xFFFFFFFF);
 }

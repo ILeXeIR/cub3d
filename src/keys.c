@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 08:00:27 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/13 13:47:59 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/13 15:19:58 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	move_w(t_cube *cube)
 	printf("x: %f y: %f dirx: %f diry: %f planex: %f planey: %f\n", cube->pc->pos_x, cube->pc->pos_y, cube->pc->dir_x, cube->pc->dir_y, cube->pc->plane_x, cube->pc->plane_y);
 }
 
-void	move_d(t_cube *cube)
+void	move_a(t_cube *cube)
 {
 	int		x_new;
 	int		y_new;
@@ -66,7 +66,7 @@ void	move_d(t_cube *cube)
 	printf("x: %f y: %f dirx: %f diry: %f planex: %f planey: %f\n", cube->pc->pos_x, cube->pc->pos_y, cube->pc->dir_x, cube->pc->dir_y, cube->pc->plane_x, cube->pc->plane_y);
 }
 
-void	move_a(t_cube *cube)
+void	move_d(t_cube *cube)
 {
 	int		x_new;
 	int		y_new;

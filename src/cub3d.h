@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/13 13:22:28 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/13 14:58:39 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,6 @@ typedef struct s_player
 	double			dir_y;
 	double			plane_x;
 	double			plane_y;
-	mlx_image_t		*img;
-	mlx_texture_t	*txt;
 }	t_player;
 
 typedef struct s_cube

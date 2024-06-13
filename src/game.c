@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/13 13:24:33 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/13 14:58:19 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,20 +80,6 @@ void	draw_screen(void *param)
 	draw_minimap(cube);
 }
 
-int	get_images(t_cube *cube)
-{
-	cube->pc->txt = mlx_load_png("img.png"); // malloc
-	if (!cube->pc->txt)
-		return (1);
-	cube->pc->img = mlx_texture_to_image(cube->mlx, cube->pc->txt);
-	if (!cube->pc->img)
-		return (1);
-	mlx_resize_image(cube->pc->img, MM_PIXEL, MM_PIXEL);
-	// void mlx_delete_texture(mlx_texture_t* texture)
-	// void mlx_delete_image(mlx_t* mlx, mlx_image_t* image)
-	return (0);
-}
-
 void	run_game(t_cube *cube)
 {
 	cube->mlx = mlx_init(WIDTH, HEIGHT, "Cub3D", true);
@@ -104,8 +90,6 @@ void	run_game(t_cube *cube)
 		clean_and_exit(cube, 2, "Error\nmlx_new_image");
 	if (mlx_image_to_window(cube->mlx, cube->image, 0, 0) == -1)
 		clean_and_exit(cube, 2, "Error\nmlx_image_to_window");
-	if (get_images(cube))
-		clean_and_exit(cube, 2, "Error\nImages");
 	mlx_loop_hook(cube->mlx, &handle_keys, cube);
 	mlx_loop_hook(cube->mlx, &draw_screen, cube);
 	mlx_loop(cube->mlx);
