@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 18:13:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/13 16:08:30 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/13 16:42:24 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,53 +19,53 @@ int	color_map(char c)
 	return (0x006633FF);
 }
 
-void	draw_square(t_cube *cube, int start_i, int start_j, int color)
+void	draw_square(t_cube *cube, int start_y, int start_x, int color)
 {
-	int	j;
-	int	i;
+	int	y;
+	int	x;
 
-	i = start_i;
-	while (i < start_i + MM_PIXEL)
+	y = start_y;
+	while (y < start_y + MM_PIXEL)
 	{
-		j = start_j;
-		while (j < start_j + MM_PIXEL)
+		x = start_x;
+		while (x < start_x + MM_PIXEL)
 		{
-			mlx_put_pixel(cube->image, j, i, color);
-			j++;
+			mlx_put_pixel(cube->image, x, y, color);
+			x++;
 		}
-		i++;
+		y++;
 	}
 }
 
-void	draw_line(t_cube *cube, int start_j, int start_i, int color)
+void	draw_line(t_cube *cube, int start_y, int start_x, int color)
 {
-	int	i;
-	int	j;
+	int	x;
+	int	y;
 
-	i = 0;
-	while (i < 5)
+	x = 0;
+	while (x < 5)
 	{
-		j = 0;
-		while(j < 5)
+		y = 0;
+		while(y < 5)
 		{
-			mlx_put_pixel(cube->image, start_j + j, start_i + i, color);
-			j++;
+			mlx_put_pixel(cube->image, start_y + y, start_x + x, color);
+			y++;
 		}
-		i++;
+		x++;
 	}
 }
 
-void	draw_player(t_cube *cube, int start_i, int start_j, int color)
+void	draw_player(t_cube *cube, int start_y, int start_x, int color)
 {
 	int	line;
 	
 	line = 0;
-	draw_line(cube, start_j, start_i, 0xFF0000FF);
+	draw_line(cube, start_y, start_x, 0xFF0000FF);
 	while (line < 20)
 	{
-		start_i += (cube->pc->dir_y);
-		start_j += (cube->pc->dir_x);
-		draw_line(cube, start_j, start_i, color);
+		start_y += (cube->pc->dir_y);
+		start_x += (cube->pc->dir_x);
+		draw_line(cube, start_y, start_x, color);
 		line++;
 	}
 }
@@ -77,18 +77,18 @@ void	draw_minimap(t_cube *cube)
 	int	x;
 	int	len;
 
-	x = 0;
-	while (x < cube->map_height)
+	y = 0;
+	while (y < cube->map_height)
 	{
-		y = 0;
-		len = ft_strlen(cube->map[x]);
-		while (y < len)
+		x = 0;
+		len = ft_strlen(cube->map[y]);
+		while (x < len)
 		{
-			color = color_map(cube->map[x][y]);
-			draw_square(cube, x * MM_PIXEL, y * MM_PIXEL, color);
-			y++;
+			color = color_map(cube->map[y][x]);
+			draw_square(cube, y * MM_PIXEL, x * MM_PIXEL, color);
+			x++;
 		}
-		x++;
+		y++;
 	}
-	draw_player(cube, cube->pc->pos_x * MM_PIXEL, cube->pc->pos_y * MM_PIXEL, 0xFFFFFFFF);
+	draw_player(cube, cube->pc->pos_y * MM_PIXEL, cube->pc->pos_x * MM_PIXEL, 0xFFFFFFFF);
 }
