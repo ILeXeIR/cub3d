@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/12 21:32:33 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/13 16:42:56 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,9 @@
 
 # define WIDTH 1200
 # define HEIGHT 800
+# define SPEED 0.05
+# define X 0
+# define Y 1
 
 typedef enum e_bool
 {
@@ -38,6 +41,16 @@ typedef enum e_directions
 	WEST = 2,
 	EAST = 3
 }	t_directions;
+
+typedef struct s_math
+{
+	double	camera_x;
+	double	ray_dir[2];
+	double	delta_dist[2];
+	double	side_dist[2];
+	int		map[2];
+	int		step[2];
+}	t_math;
 
 typedef struct s_player
 {
@@ -65,17 +78,29 @@ typedef struct s_cube
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);
 
 void	run_game(t_cube *cube);
+double	raycasting(t_cube *cube, uint32_t x, int *side);
 
 // parser
 void	parse_map(t_cube *cube, char *filepath);
+int		get_details(t_cube *cube, t_list **map_strings, int *num);
 void	find_pc(t_cube *cube, t_player *pc);
 
 int		set_one_attribute(t_cube *cube, char **line_ptr, char *attr_is_set);
 
-int32_t	get_color(int32_t r, int32_t g, int32_t b, int32_t a);
+int32_t	get_color_parser(int32_t r, int32_t g, int32_t b, int32_t a);
 t_bool	is_empty_string(char *line);
 void	skip_empty_strings(char **line, int fd);
 
 t_bool	is_valid_image(char *path);
+
+// minimap
+void	draw_minimap(t_cube *cube);
+
+// keys
+void	move_a(t_cube *cube);
+void	move_w(t_cube *cube);
+void	move_s(t_cube *cube);
+void	move_d(t_cube *cube);
+void	rotate_camera(t_cube *cube, double rot);
 
 #endif

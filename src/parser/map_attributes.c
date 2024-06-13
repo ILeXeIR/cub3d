@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/12 21:20:11 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/12 21:42:01 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/13 16:42:53 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,9 +78,9 @@ int	set_color_attr(t_cube *cube, char *line, int type)
 	if (parse_colors(line, colors) == -1)
 		return (-1);
 	if (type == 4)
-		cube->floor_color = get_color(colors[0], colors[1], colors[2], 255);
+		cube->floor_color = get_color_parser(colors[0], colors[1], colors[2], 255);
 	else
-		cube->ceiling_color = get_color(colors[0], colors[1], colors[2], 255);
+		cube->ceiling_color = get_color_parser(colors[0], colors[1], colors[2], 255);
 	return (type);
 }
 

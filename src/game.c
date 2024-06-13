@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   game.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/10 19:59:05 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   game.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/12 13:45:45 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,31 +19,63 @@ void	handle_keys(void *param)
 	cube = param;
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_ESCAPE))
 		mlx_close_window(cube->mlx);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_W))
+		move_w(cube);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_A))
+		move_a(cube);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_S))
+		move_s(cube);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_D))
+		move_d(cube);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_RIGHT))
+		rotate_camera(cube, SPEED);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_LEFT))
+		rotate_camera(cube, -(SPEED));
 }
 
-void	test_draw_picture(void *param)
+int	get_color(t_cube *cube, int y, int start_stop[2], int side)
+{
+	if (start_stop[0] < 0)
+		start_stop[0] = 0;
+	if (start_stop[1] >= (int)cube->image->height)
+		start_stop[1] = cube->image->height - 1;
+	if (y < (start_stop[0]))
+		return (0x00CCFF33);
+	else if (y > (start_stop[1]))
+		return (0x0000FF00);
+	if (side == 0)
+		return (0x006633FF);
+	return (0x0066CCFF);
+}
+
+void	draw_screen(void *param)
 {
 	t_cube		*cube;
-	uint32_t	x;
-	uint32_t	y;
-	uint32_t	color;
+	uint32_t	x_y[2];
+	double		wall;
+	int			start_stop[2];
+	int			side;
 
 	cube = param;
-	x = 0;
-	while (x < cube->image->width)
+	side = 0;
+	x_y[X] = 0;
+	while (x_y[X] < cube->image->width)
 	{
-		y = 0;
-		while (y < cube->image->height)
+		wall = raycasting(cube, x_y[X], &side);
+		if (wall != 0)
+			wall = (int)(cube->image->height / wall);
+		start_stop[0] = -wall / 2 + cube->image->height / 2;
+		start_stop[1] = wall / 2 + cube->image->height / 2;
+		x_y[Y] = 0;
+		while (x_y[Y] < cube->image->height)
 		{
-			if (x < cube->image->width / 2)
-				color = 0xFFFFFFFF;
-			else
-				color = 0x000000FF;
-			mlx_put_pixel(cube->image, x, y, color);
-			y++;
+			mlx_put_pixel(cube->image, x_y[X], x_y[Y],
+				get_color(cube, x_y[Y], start_stop, side));
+			x_y[Y]++;
 		}
-		x++;
+		x_y[X]++;
 	}
+	draw_minimap(cube);
 }
 
 void	run_game(t_cube *cube)
@@ -57,7 +89,7 @@ void	run_game(t_cube *cube)
 	if (mlx_image_to_window(cube->mlx, cube->image, 0, 0) == -1)
 		clean_and_exit(cube, 2, "Error\nmlx_image_to_window");
 	mlx_loop_hook(cube->mlx, &handle_keys, cube);
-	mlx_loop_hook(cube->mlx, &test_draw_picture, cube);
+	mlx_loop_hook(cube->mlx, &draw_screen, cube);
 	mlx_loop(cube->mlx);
 	mlx_terminate(cube->mlx);
 }
