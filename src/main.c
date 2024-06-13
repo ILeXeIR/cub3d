@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:45 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/13 16:36:05 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/13 16:48:01 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,14 +49,14 @@ void	clean_and_exit(t_cube *cube, int code, char *err_msg)
 int	main(int argc, char *argv[])
 {
 	t_cube		cube;
-	// t_player	pc;
+	t_player	pc;
 
 	ft_bzero(&cube, sizeof(cube));
 	if (argc != 2)
 		clean_and_exit(&cube, 1, "Error\nOne argument 'filepath' required");
 	parse_map(&cube, argv[1]);
-	// find_pc(&cube, &pc);
-	// run_game(&cube);
+	find_pc(&cube, &pc);
+	run_game(&cube);
 	clean_and_exit(&cube, 0, NULL);
 	return (0);
 }
