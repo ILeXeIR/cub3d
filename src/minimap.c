@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 18:13:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/11 18:21:02 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/13 13:41:30 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,10 @@ void	draw_square(t_cube *cube, int start_i, int start_j, int color)
 	int	i;
 
 	i = start_i;
-	while (i < start_i + 25)
+	while (i < start_i + MM_PIXEL)
 	{
 		j = start_j;
-		while (j < start_j + 25)
+		while (j < start_j + MM_PIXEL)
 		{
 			mlx_put_pixel(cube->image, j, i, color);
 			j++;
@@ -40,21 +40,25 @@ void	draw_square(t_cube *cube, int start_i, int start_j, int color)
 void	draw_minimap(t_cube *cube)
 {
 	int	color;
-	int	i;
-	int	j;
+	int	y;
+	int	x;
+	int	len;
 
-	i = 0;
-	while (i < cube->map_height)
+	x = 0;
+	while (x < cube->map_height)
 	{
-		j = 0;
-		while (cube->map[i][j])
+		y = 0;
+		len = ft_strlen(cube->map[x]);
+		while (y < len)
 		{
-			color = color_map(cube->map[i][j]);
-			draw_square(cube, i * 25, j * 25, color);
-			j++;
+			color = color_map(cube->map[x][y]);
+			draw_square(cube, x * MM_PIXEL, y * MM_PIXEL, color);
+			y++;
 		}
-		i++;
+		x++;
 	}
-	draw_square(cube, (cube->pc->pos_x - 0.5) * 25,
-		(cube->pc->pos_y - 0.5) * 25, 0x00660066);
+	// draw_square(cube, (cube->pc->pos_x - 0.5) * 25,
+	// 	(cube->pc->pos_y - 0.5) * 25, 0x00660066);
+	mlx_image_to_window(cube->mlx, cube->pc->img, (cube->pc->pos_x - 0.5)
+		* MM_PIXEL, (cube->pc->pos_y - 0.5) * MM_PIXEL);
 }
