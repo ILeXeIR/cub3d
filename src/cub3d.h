@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/13 19:08:18 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/13 20:08:21 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,7 @@ char	*get_map_strings(int fd, t_list **map_strings, t_cube *cube,
 			char **line);
 
 t_bool	is_valid_image(char *path);
+char	*validate_map(t_cube *cube);
 
 // minimap
 void	draw_minimap(t_cube *cube);

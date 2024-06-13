@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 19:34:46 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/13 19:12:46 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/13 19:50:22 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ int	add_map_string(t_list **map_strings, char *line, int *len)
 	if (new_node == NULL)
 	{
 		free(line);
-		ft_lstclear(map_strings, &free);
 		return (1);
 	}
 	ft_lstadd_back(map_strings, new_node);
@@ -71,7 +70,7 @@ char	*create_map(t_cube *cube, t_list *map_strings)
 	return (find_pc(cube, cube->pc));
 }
 
-t_bool	is_map_string(char *line, t_cube *cube)
+t_bool	is_map_string(char *line, int *width)
 {
 	int	i;
 
@@ -80,8 +79,8 @@ t_bool	is_map_string(char *line, t_cube *cube)
 	{
 		if (ft_strchr("01NSWE \n", line[i]) == NULL)
 			return (FALSE);
-		if (i >= cube->map_width && line[i] != ' ' && line[i] != '\n')
-			cube->map_width = i + 1;
+		if (i >= *width && line[i] != ' ' && line[i] != '\n')
+			*width = i + 1;
 		i++;
 	}
 	return (TRUE);
@@ -96,9 +95,11 @@ char	*get_map_strings(int fd, t_list **map_strings, t_cube *cube,
 	{
 		if (add_map_string(map_strings, *line, &cube->map_height) == 1)
 			return ("Error\nMalloc error add_map_string");
-		if (is_map_string(*line, cube) == FALSE)
+		if (is_map_string(*line, &cube->map_width) == FALSE)
 			return ("Error\nMap line is incorrect");
 		*line = get_next_line(fd);
 	}
+	if (cube->map_height < 3 || cube->map_width < 3)
+		return ("Error\nMap is too small");
 	return (NULL);
 }
