@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:35:30 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/11 13:46:38 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/13 13:42:52 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	get_char_index(char *str, char ch)
 void	init_pc(t_player *pc, int x, int y, int dir)
 {
 	const double	*preset;
-	const double	presets[4][4] = {{0, -1, 0.66, 0}, {0, 1, -0.66, 0}, \
+	const double	presets[4][4] = {{0, 1, -0.66, 0}, {0, -1, 0.66, 0}, \
 									{-1, 0, 0, -0.66}, {1, 0, 0, 0.66}};
 
 	pc->pos_x = x + 0.5;

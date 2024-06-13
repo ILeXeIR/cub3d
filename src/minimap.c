@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 18:13:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/11 18:21:02 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/13 15:24:18 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,10 @@ void	draw_square(t_cube *cube, int start_i, int start_j, int color)
 	int	i;
 
 	i = start_i;
-	while (i < start_i + 25)
+	while (i < start_i + MM_PIXEL)
 	{
 		j = start_j;
-		while (j < start_j + 25)
+		while (j < start_j + MM_PIXEL)
 		{
 			mlx_put_pixel(cube->image, j, i, color);
 			j++;
@@ -37,24 +37,58 @@ void	draw_square(t_cube *cube, int start_i, int start_j, int color)
 	}
 }
 
-void	draw_minimap(t_cube *cube)
+void	draw_line(t_cube *cube, int start_j, int start_i, int color)
 {
-	int	color;
 	int	i;
 	int	j;
 
 	i = 0;
-	while (i < cube->map_height)
+	while (i < 5)
 	{
 		j = 0;
-		while (cube->map[i][j])
+		while(j < 5)
 		{
-			color = color_map(cube->map[i][j]);
-			draw_square(cube, i * 25, j * 25, color);
+			mlx_put_pixel(cube->image, start_j + i, start_i + j, color);
 			j++;
 		}
 		i++;
 	}
-	draw_square(cube, (cube->pc->pos_x - 0.5) * 25,
-		(cube->pc->pos_y - 0.5) * 25, 0x00660066);
+}
+
+void	draw_player(t_cube *cube, int start_i, int start_j, int color)
+{
+	int	line;
+	
+	line = 0;
+	draw_line(cube, start_i, start_j, 0xFF0000FF);
+	while (line < 20)
+	{
+		start_j += cube->pc->dir_y;
+		start_i += cube->pc->dir_x;
+		draw_line(cube, start_i, start_j, color);
+		line++;
+	}
+}
+
+void	draw_minimap(t_cube *cube)
+{
+	int	color;
+	int	y;
+	int	x;
+	int	len;
+
+	x = 0;
+	while (x < cube->map_height)
+	{
+		y = 0;
+		len = ft_strlen(cube->map[x]);
+		while (y < len)
+		{
+			color = color_map(cube->map[x][y]);
+			draw_square(cube, x * MM_PIXEL, y * MM_PIXEL, color);
+			y++;
+		}
+		x++;
+	}
+	draw_player(cube, cube->pc->pos_x * MM_PIXEL, cube->pc->pos_y * MM_PIXEL, 0xFFFFFFFF);
 }

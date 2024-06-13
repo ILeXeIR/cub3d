@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/12 13:45:45 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/13 14:58:19 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,11 @@ int	get_color(t_cube *cube, int y, int start_stop[2], int side)
 		return (0x00CCFF33);
 	else if (y > (start_stop[1]))
 		return (0x0000FF00);
-	if (side == 0)
+	else if (side == 0)
 		return (0x006633FF);
-	return (0x0066CCFF);
+	else
+		return (0x0066CCFF);
+	return (0x0);
 }
 
 void	draw_screen(void *param)
