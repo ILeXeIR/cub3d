@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/13 18:06:56 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/14 17:20:12 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/14 17:43:28 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,6 @@ char	*process_file_strings(int fd, t_cube *cube, t_list **map_strings)
 	if (err_msg != NULL)
 		return (err_msg);
 	skip_empty_strings(&line, fd);
-	return (NULL);
 	if (line == NULL)
 		return (NULL);
 	free(line);

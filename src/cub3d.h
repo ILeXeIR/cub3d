@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/13 20:08:21 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/14 18:15:02 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,7 @@ int		set_one_attribute(t_cube *cube, char **line_ptr, char *attr_is_set);
 int32_t	get_color_parser(int32_t r, int32_t g, int32_t b, int32_t a);
 t_bool	is_empty_string(char *line);
 void	skip_empty_strings(char **line, int fd);
+void	copy_column(char *row, char **map, int x, int len);
 
 char	*create_map(t_cube *cube, t_list *map_strings);
 char	*get_map_strings(int fd, t_list **map_strings, t_cube *cube,

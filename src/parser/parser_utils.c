@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/12 21:17:08 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/13 16:42:58 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/14 18:14:21 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,4 +35,14 @@ void	skip_empty_strings(char **line, int fd)
 		free(*line);
 		*line = get_next_line(fd);
 	}
+}
+
+void	copy_column(char *row, char **map, int x, int len)
+{
+	int	y;
+
+	y = -1;
+	while (++y < len)
+		row[y] = map[y][x];
+	row[len] = '\0';
 }

@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/12 21:16:35 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/14 16:58:14 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/14 18:15:24 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,16 +36,6 @@ t_bool	is_valid_row(char *row, int len)
 			return (FALSE);
 	}
 	return (TRUE);
-}
-
-void	copy_column(char *row, char **map, int x, int len)
-{
-	int	y;
-
-	y = -1;
-	while (++y < len)
-		row[y] = map[y][x];
-	row[len] = '\0';
 }
 
 int	check_corner(t_cube *cube, int x, int y)

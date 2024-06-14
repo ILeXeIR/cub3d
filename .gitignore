@@ -3,6 +3,7 @@
 *.a
 *.o
 temp/
+test_maps/
 obj/
 cub3D
 valgrind*
