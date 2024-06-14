@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 15:29:04 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/13 15:30:40 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/14 08:36:24 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ double	raycasting(t_cube *cube, uint32_t x, int *side)
 	while (hit == 0)
 	{
 		*side = find_wall(&m);
-		if (cube->map[m.map[X]][m.map[Y]] != '0')
+		if (cube->map[m.map[Y]][m.map[X]] != '0')
 			hit = 1;
 	}
 	if (*side == 0)

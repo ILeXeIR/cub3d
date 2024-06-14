@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/14 18:15:02 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/14 18:21:28 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@
 # define WIDTH 1200
 # define HEIGHT 800
 # define SPEED 0.05
-# define X 0
-# define Y 1
-# define MM_PIXEL 25
+# define X 1
+# define Y 0
+# define MM_PIXEL 50
 
 typedef enum e_bool
 {

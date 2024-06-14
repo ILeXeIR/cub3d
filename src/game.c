@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/13 15:54:46 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/14 09:28:41 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	handle_keys(void *param)
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_RIGHT))
 		rotate_camera(cube, SPEED);
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_LEFT))
-		rotate_camera(cube, -(SPEED));
+		rotate_camera(cube, -SPEED);
 }
 
 int	get_color(t_cube *cube, int y, int start_stop[2], int side)
