@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/13 18:06:56 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/13 19:15:54 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/14 17:20:12 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,8 @@ void	parse_map(t_cube *cube, char *filepath)
 		err_msg = validate_map(cube);
 	if (err_msg != NULL)
 		clean_and_exit(cube, 1, err_msg);
+	// for (int i = 0; i < cube->map_height; i++)
+	// 	printf("%s|\n", cube->map[i]);
 	// printf("Walls\nN: %s\nS: %s\nW: %s\nE: %s\n", cube->textures[0], cube->textures[1], cube->textures[2], cube->textures[3]);
 	// printf("Floor: %X\nCeiling: %X\n", cube->floor_color, cube->ceiling_color);
 }
