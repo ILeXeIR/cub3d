@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   game.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/14 09:28:41 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   game.c                                             :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/14 19:27:45 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,23 @@ void	handle_keys(void *param)
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_RIGHT))
 		rotate_camera(cube, SPEED);
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_LEFT))
+		rotate_camera(cube, -SPEED);
+}
+
+void	handle_cursor(double xpos, double ypos, void *param)
+{
+	t_cube	*cube;
+	double	delta_x;
+
+	cube = param;
+	if (cube->cursor_x == xpos)
+		return ;
+	(void)ypos;
+	delta_x = xpos - cube->cursor_x;
+	cube->cursor_x = xpos;
+	if (delta_x > 0)
+		rotate_camera(cube, SPEED);
+	else if (delta_x < 0)
 		rotate_camera(cube, -SPEED);
 }
 
@@ -91,6 +108,7 @@ void	run_game(t_cube *cube)
 	if (mlx_image_to_window(cube->mlx, cube->image, 0, 0) == -1)
 		clean_and_exit(cube, 2, "Error\nmlx_image_to_window");
 	mlx_loop_hook(cube->mlx, &handle_keys, cube);
+	mlx_cursor_hook(cube->mlx, &handle_cursor, cube);
 	mlx_loop_hook(cube->mlx, &draw_screen, cube);
 	mlx_loop(cube->mlx);
 	mlx_terminate(cube->mlx);
