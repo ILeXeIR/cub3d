@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 18:13:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/13 16:42:24 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/14 08:06:43 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,18 +37,18 @@ void	draw_square(t_cube *cube, int start_y, int start_x, int color)
 	}
 }
 
-void	draw_line(t_cube *cube, int start_y, int start_x, int color)
+void	draw_line(t_cube *cube, int start_y, int start_x, int color, int weight)
 {
 	int	x;
 	int	y;
 
 	x = 0;
-	while (x < 5)
+	while (x < weight)
 	{
 		y = 0;
-		while(y < 5)
+		while(y < weight)
 		{
-			mlx_put_pixel(cube->image, start_y + y, start_x + x, color);
+			mlx_put_pixel(cube->image, start_x + x, start_y + y, color);
 			y++;
 		}
 		x++;
@@ -60,12 +60,13 @@ void	draw_player(t_cube *cube, int start_y, int start_x, int color)
 	int	line;
 	
 	line = 0;
-	draw_line(cube, start_y, start_x, 0xFF0000FF);
-	while (line < 20)
+	draw_line(cube, start_y, start_x, 0xFF0000FF, 8);
+	while (line < 5)
 	{
-		start_y += (cube->pc->dir_y);
-		start_x += (cube->pc->dir_x);
-		draw_line(cube, start_y, start_x, color);
+		start_y += (cube->pc->dir_y * start_y / cube->map_height);
+		start_x += (cube->pc->dir_x * start_x / cube->map_width);
+		if (start_y && start_x && start_y < (MM_PIXEL * cube->map_height) && start_x < (MM_PIXEL * cube->map_width))
+			draw_line(cube, start_y, start_x, color, 3);
 		line++;
 	}
 }
