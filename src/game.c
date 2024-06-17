@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/17 18:07:57 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/17 19:38:55 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,9 +57,9 @@ int	get_color(t_cube *cube, int y, int start_stop[2], int side)
 	if (start_stop[1] >= (int)cube->image->height)
 		start_stop[1] = cube->image->height - 1;
 	if (y < (start_stop[0]))
-		return (0x00CCFF33);
+		return (cube->ceiling_color);
 	else if (y > (start_stop[1]))
-		return (0x0000FF00);
+		return (cube->floor_color);
 	else if (side == 0)
 		return (0x006633FF);
 	else

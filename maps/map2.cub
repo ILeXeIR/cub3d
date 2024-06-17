@@ -3,8 +3,8 @@ SO ./path_to_the_south_texture
 WE ./path_to_the_west_texture
 EA ./path_to_the_east_texture
 
-F 220,100,0
-C 225,30,0
+C 130,190,255
+F 120,120,120
 
 11111111
 10000001
