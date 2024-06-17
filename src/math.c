@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   math.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/11 15:29:04 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/14 08:36:24 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   math.c                                             :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/11 15:29:04 by mvan-ess      #+#    #+#                 */
+/*   Updated: 2024/06/17 16:51:58 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,21 +17,11 @@ void	set_delta_dist(t_math *m)
 	if (m->ray_dir[X] == 0)
 		m->delta_dist[X] = 1e30;
 	else
-	{
-		if (m->ray_dir[X] < 0)
-			m->delta_dist[X] = -1 / m->ray_dir[X];
-		else
-			m->delta_dist[X] = 1 / m->ray_dir[X];
-	}
+		m->delta_dist[X] = fabs(1.0 / m->ray_dir[X]);
 	if (m->ray_dir[Y] == 0)
 		m->delta_dist[Y] = 1e30;
 	else
-	{
-		if (m->ray_dir[Y] < 0)
-			m->delta_dist[Y] = -1 / m->ray_dir[Y];
-		else
-			m->delta_dist[Y] = 1 / m->ray_dir[Y];
-	}
+		m->delta_dist[Y] = fabs(1.0 / m->ray_dir[Y]);
 }
 
 void	find_next_line(t_math *m, double pos_x, double pos_y)
@@ -43,7 +33,7 @@ void	find_next_line(t_math *m, double pos_x, double pos_y)
 	}
 	else
 	{
-		m->step[Y] = 1;
+		m->step[X] = 1;
 		m->side_dist[X] = (m->map[X] + 1.0 - pos_x) * m->delta_dist[X];
 	}
 	if (m->ray_dir[Y] < 0)
@@ -92,8 +82,8 @@ double	raycasting(t_cube *cube, uint32_t x, int *side)
 			hit = 1;
 	}
 	if (*side == 0)
-		wall_dist = (m.side_dist[X] - m.delta_dist[X]);
+		wall_dist = m.side_dist[X] - m.delta_dist[X];
 	else
-		wall_dist = (m.side_dist[Y] - m.delta_dist[Y]);
+		wall_dist = m.side_dist[Y] - m.delta_dist[Y];
 	return (wall_dist);
 }

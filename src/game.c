@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/14 19:27:45 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/17 18:07:57 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,13 @@ void	handle_keys(void *param)
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_ESCAPE))
 		mlx_close_window(cube->mlx);
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_W))
-		move_w(cube);
-	if (mlx_is_key_down(cube->mlx, MLX_KEY_A))
-		move_a(cube);
+		move_straight(cube, SPEED);
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_S))
-		move_s(cube);
+		move_straight(cube, -SPEED);
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_D))
-		move_d(cube);
+		move_sideways(cube, SPEED);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_A))
+		move_sideways(cube, -SPEED);
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_RIGHT))
 		rotate_camera(cube, SPEED);
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_LEFT))
@@ -81,10 +81,12 @@ void	draw_screen(void *param)
 	while (x_y[X] < cube->image->width)
 	{
 		wall = raycasting(cube, x_y[X], &side);
-		if (wall != 0)
+		if (wall <= 1)
+			wall = (int)cube->image->height;
+		else
 			wall = (int)(cube->image->height / wall);
-		start_stop[0] = -wall / 2 + cube->image->height / 2;
-		start_stop[1] = wall / 2 + cube->image->height / 2;
+		start_stop[0] = (cube->image->height - wall) / 2;
+		start_stop[1] = (cube->image->height + wall) / 2;
 		x_y[Y] = 0;
 		while (x_y[Y] < cube->image->height)
 		{
