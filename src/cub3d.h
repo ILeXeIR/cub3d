@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/17 18:09:31 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/17 19:57:07 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ typedef enum e_directions
 	SOUTH = 1,
 	WEST = 2,
 	EAST = 3
-}	t_directions;
+}	t_direction;
 
 typedef struct s_math
 {
@@ -80,7 +80,7 @@ typedef struct s_cube
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);
 
 void	run_game(t_cube *cube);
-double	raycasting(t_cube *cube, uint32_t x, int *side);
+double	raycasting(t_cube *cube, uint32_t x, t_direction *side);
 
 // parser
 void	parse_map(t_cube *cube, char *filepath);

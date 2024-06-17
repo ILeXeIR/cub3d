@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/11 15:29:04 by mvan-ess      #+#    #+#                 */
-/*   Updated: 2024/06/17 16:51:58 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/17 20:05:39 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,20 +48,24 @@ void	find_next_line(t_math *m, double pos_x, double pos_y)
 	}
 }
 
-int	find_wall(t_math *m)
+t_direction	find_wall(t_math *m)
 {
 	if (m->side_dist[X] < m->side_dist[Y])
 	{
 		m->side_dist[X] += m->delta_dist[X];
 		m->map[X] += m->step[X];
-		return (0);
+		if (m->ray_dir[X] > 0)
+			return (WEST);
+		return (EAST);
 	}
 	m->side_dist[Y] += m->delta_dist[Y];
 	m->map[Y] += m->step[Y];
-	return (1);
+	if (m->ray_dir[Y] > 0)
+		return (NORTH);
+	return (SOUTH);
 }
 
-double	raycasting(t_cube *cube, uint32_t x, int *side)
+double	raycasting(t_cube *cube, uint32_t x, t_direction *side)
 {
 	t_math	m;
 	int		hit;
@@ -81,7 +85,7 @@ double	raycasting(t_cube *cube, uint32_t x, int *side)
 		if (cube->map[m.map[Y]][m.map[X]] != '0')
 			hit = 1;
 	}
-	if (*side == 0)
+	if (*side > 1)
 		wall_dist = m.side_dist[X] - m.delta_dist[X];
 	else
 		wall_dist = m.side_dist[Y] - m.delta_dist[Y];

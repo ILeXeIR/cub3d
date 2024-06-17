@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/17 19:38:55 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/17 20:10:14 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void	handle_cursor(double xpos, double ypos, void *param)
 		rotate_camera(cube, -SPEED);
 }
 
-int	get_color(t_cube *cube, int y, int start_stop[2], int side)
+int	get_color(t_cube *cube, int y, int start_stop[2], t_direction side)
 {
 	if (start_stop[0] < 0)
 		start_stop[0] = 0;
@@ -58,13 +58,15 @@ int	get_color(t_cube *cube, int y, int start_stop[2], int side)
 		start_stop[1] = cube->image->height - 1;
 	if (y < (start_stop[0]))
 		return (cube->ceiling_color);
-	else if (y > (start_stop[1]))
+	if (y > (start_stop[1]))
 		return (cube->floor_color);
-	else if (side == 0)
+	if (side == NORTH)
 		return (0x006633FF);
-	else
+	else if (side == SOUTH)
+		return (0x9C5432FF);
+	else if (side == WEST)
 		return (0x0066CCFF);
-	return (0x0);
+	return (0x7F11E0FF);
 }
 
 void	draw_screen(void *param)
@@ -73,10 +75,9 @@ void	draw_screen(void *param)
 	uint32_t	x_y[2];
 	double		wall;
 	int			start_stop[2];
-	int			side;
+	t_direction	side;
 
 	cube = param;
-	side = 0;
 	x_y[X] = 0;
 	while (x_y[X] < cube->image->width)
 	{
