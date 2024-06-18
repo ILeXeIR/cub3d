@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 18:13:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/18 13:48:41 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/18 14:35:57 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,25 +19,7 @@ int	color_map(char c)
 	return (0x006633FF);
 }
 
-void	draw_square(t_cube *cube, int start_y, int start_x, int color)
-{
-	int	y;
-	int	x;
-
-	y = start_y;
-	while (y < start_y + MM_PIXEL)
-	{
-		x = start_x;
-		while (x < start_x + MM_PIXEL)
-		{
-			mlx_put_pixel(cube->image, x, y, color);
-			x++;
-		}
-		y++;
-	}
-}
-
-void	draw_line(t_cube *cube, int start_y, int start_x, int color, int weight)
+void	draw_line(t_cube *cube, t_minimap mm, int color, int weight)
 {
 	int	x;
 	int	y;
@@ -46,104 +28,77 @@ void	draw_line(t_cube *cube, int start_y, int start_x, int color, int weight)
 	while (x < weight)
 	{
 		y = 0;
-		while(y < weight)
+		while (y < weight)
 		{
-			mlx_put_pixel(cube->image, start_x + x, start_y + y, color);
+			mlx_put_pixel(cube->image, mm.start_pc_x + x,
+				mm.start_pc_y + y, color);
 			y++;
 		}
 		x++;
 	}
 }
 
-void	draw_player(t_cube *cube, int start_y, int start_x, int color)
+void	draw_player(t_cube *cube, t_minimap mm)
 {
 	int	line;
-	
+	int	map_size;
+
+	mm.start_pc_x = mm.size / 2 + 12;
+	mm.start_pc_y = mm.size / 2 + 12;
 	line = 0;
-	draw_line(cube, start_y, start_x, 0xFF0000FF, 8);
+	draw_line(cube, mm, 0xFF0000FF, 8);
+	mm.start_pc_x += 4;
+	mm.start_pc_y += 4;
+	if (cube->map_height < cube->map_width)
+		map_size = cube->map_height;
+	else
+		map_size = cube->map_width;
 	while (line < 5)
 	{
-		start_y += (cube->pc->dir_y * start_y / cube->map_height);
-		start_x += (cube->pc->dir_x * start_x / cube->map_width);
-		if (start_y && start_x && start_y < (MM_PIXEL * cube->map_height) && start_x < (MM_PIXEL * cube->map_width))
-			draw_line(cube, start_y, start_x, color, 3);
+		mm.start_pc_y += (cube->pc->dir_y * mm.start_pc_y / map_size);
+		mm.start_pc_x += (cube->pc->dir_x * mm.start_pc_x / map_size);
+		if (mm.start_pc_y && mm.start_pc_x
+			&& mm.start_pc_y < (MM_PIXEL * cube->map_height)
+			&& mm.start_pc_x < (MM_PIXEL * cube->map_width))
+			draw_line(cube, mm, 0xFFFFFFFF, 3);
 		line++;
 	}
 }
 
-typedef struct s_minimap
+void	get_start_minimap(t_cube *cube, t_minimap *mm)
 {
-	int		width;
-	int		height;
-	double	start_x;
-	double	start_y;
-}	t_minimap;
-
+	if (WIDTH < HEIGHT)
+		mm->size = WIDTH / 3;
+	else
+		mm->size = HEIGHT / 3;
+	mm->start_map_x = cube->pc->pos_x - (mm->size / 2.0 / MM_PIXEL);
+	mm->start_map_y = cube->pc->pos_y - (mm->size / 2.0 / MM_PIXEL);
+}
 
 void	draw_minimap(t_cube *cube)
 {
 	t_minimap	mm;
-	int			color;
 	int			x;
 	int			y;
-	double		start_map_x;
-	double		start_map_y;
-	double		map_x;
-	double		map_y;
-	
-	mm.width = WIDTH / 5;
-	mm.height = HEIGHT / 5;
-	start_map_x = cube->pc->pos_x - (mm.width / 2.0 / MM_PIXEL);
-	start_map_y = cube->pc->pos_y - (mm.height / 2.0 / MM_PIXEL);
+
+	get_start_minimap(cube, &mm);
 	y = 0;
-	while (y < mm.height)
+	while (y < mm.size)
 	{
 		x = 0;
-		while (x < mm.width)
+		while (x < mm.size)
 		{
-			map_x = start_map_x + (x / MM_PIXEL);
-			map_y = start_map_y + (y / MM_PIXEL);
-			if (map_x >= 0 && map_x < cube->map_width && map_y >= 0 && map_y < cube->map_height)
-			{
-				color = color_map(cube->map[(int)map_y][(int)map_x]);
-				mlx_put_pixel(cube->image, x, y, color);
-			}
+			mm.map_x = mm.start_map_x + (x / MM_PIXEL);
+			mm.map_y = mm.start_map_y + (y / MM_PIXEL);
+			if (mm.map_x >= 0 && mm.map_x < cube->map_width && mm.map_y >= 0
+				&& mm.map_y < cube->map_height)
+				mlx_put_pixel(cube->image, x, y,
+					color_map(cube->map[(int)mm.map_y][(int)mm.map_x]));
 			else
 				mlx_put_pixel(cube->image, x, y, 0x0);
 			x += 1;
 		}
 		y += 1;
 	}
-	draw_player(cube, mm.width / 2, mm.height / 2, 0xFFFFFFFF);
+	draw_player(cube, mm);
 }
-
-void	draw_minimap2(t_cube *cube)
-{
-	int	color;
-	int	y;
-	int	x;
-	int	x_max;
-	int	y_max;
-	int	len;
-
-	y = 0;
-	x = 0;
-	// get_miniscreen_size(cube, &y, &x);
-	y_max = y + 4;
-	x_max = x + 4;
-	printf("x = %d, y = %d\n", x, y);
-	while (y < y_max)
-	{
-		x = x_max - 4;
-		len = ft_strlen(cube->map[y]);
-		while (x < x_max)
-		{
-			color = color_map(cube->map[y][x]);
-			draw_square(cube, y * MM_PIXEL, x * MM_PIXEL, color);
-			x++;
-		}
-		y++;
-	}
-	draw_player(cube, cube->pc->pos_y * MM_PIXEL, cube->pc->pos_x * MM_PIXEL, 0xFFFFFFFF);
-}
-
