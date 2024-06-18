@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:45 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/14 18:15:42 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/18 18:49:48 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,6 @@ void	free_cube_strings(t_cube *cube)
 {
 	int	i;
 
-	i = 0;
-	while (i < 4)
-	{
-		if (cube->textures[i] != NULL)
-			free(cube->textures[i]);
-		i++;
-	}
 	if (cube->map != NULL)
 	{
 		i = 0;

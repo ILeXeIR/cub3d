@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/17 19:57:07 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/18 20:21:40 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@
 # define X 1
 # define Y 0
 # define MM_PIXEL 50
+# define TEX_SIZE 64
 
 typedef enum e_bool
 {
@@ -71,7 +72,7 @@ typedef struct s_cube
 	int			map_width;
 	int			map_height;
 	t_player	*pc;
-	char		*textures[4];
+	int32_t		textures[4][TEX_SIZE][TEX_SIZE];
 	int			floor_color;
 	int			ceiling_color;
 	double		cursor_x;
@@ -86,7 +87,7 @@ double	raycasting(t_cube *cube, uint32_t x, t_direction *side);
 void	parse_map(t_cube *cube, char *filepath);
 char	*find_pc(t_cube *cube, t_player *pc);
 
-int		set_one_attribute(t_cube *cube, char **line_ptr, char *attr_is_set);
+char	*set_one_attribute(t_cube *cube, char **line_ptr, char *attr_is_set);
 
 int32_t	get_color_parser(int32_t r, int32_t g, int32_t b, int32_t a);
 t_bool	is_empty_string(char *line);

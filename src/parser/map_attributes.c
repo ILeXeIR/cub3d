@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/12 21:20:11 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/13 18:06:27 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/18 20:13:18 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,19 +27,53 @@ int	find_attr_type(char *line)
 	return (-1);
 }
 
-int	set_wall_texture(t_cube *cube, char *line, int type)
+char	*save_texture(mlx_texture_t *texture, int32_t tex[TEX_SIZE][TEX_SIZE])
 {
-	char	*path;
+	int	x;
+	int	y;
+	int	i;
+	int	rgba[4];
+
+	if (texture->height < TEX_SIZE || texture->width < TEX_SIZE)
+		return ("Error\nTexture is too small");
+	y = -1;
+	while (++y < TEX_SIZE)
+	{
+		x = -1;
+		while (++x < TEX_SIZE)
+		{
+			i = 4 * (texture->width * y + x);
+			rgba[0] = texture->pixels[i];
+			rgba[1] = texture->pixels[i + 1];
+			rgba[2] = texture->pixels[i + 2];
+			rgba[3] = texture->pixels[i + 3];
+			tex[y][x] = get_color_parser(rgba[0], rgba[1], rgba[2], rgba[3]);
+		}
+	}
+	return (NULL);
+}
+
+char	*set_wall_texture(t_cube *cube, char *line, int type)
+{
+	char			*path;
+	mlx_texture_t	*texture;
+	char			*err_msg;
 
 	path = ft_strtrim(line, " \n");
+	if (path == NULL)
+		return ("Error\nMalloc error in set_wall_texture");
 	if (is_valid_image(path) == FALSE)
 	{
-		if (path != NULL)
-			free(path);
-		return (-1);
+		free(path);
+		return ("Error\nTexture file extension should be .png");
 	}
-	cube->textures[type] = path;
-	return (type);
+	texture = mlx_load_png(path);
+	free(path);
+	if (texture == NULL)
+		return ("Error\nCan't load texture file");
+	err_msg = save_texture(texture, cube->textures[type]);
+	mlx_delete_texture(texture);
+	return (err_msg);
 }
 
 int	parse_colors(char *line, int rgb[3])
@@ -70,39 +104,41 @@ int	parse_colors(char *line, int rgb[3])
 	return (0);
 }
 
-int	set_color_attr(t_cube *cube, char *line, int type)
+char	*set_color_attr(t_cube *cube, char *line, int type)
 {
 	int	rgb[3];
 
 	if (parse_colors(line, rgb) == -1)
-		return (-1);
+		return ("Error\nColor attribute is invalid");
 	if (type == 4)
 		cube->floor_color = get_color_parser(rgb[0], rgb[1], rgb[2], 255);
 	else
 		cube->ceiling_color = get_color_parser(rgb[0], rgb[1], rgb[2], 255);
-	return (type);
+	return (NULL);
 }
 
-int	set_one_attribute(t_cube *cube, char **line_ptr, char *attr_is_set)
+char	*set_one_attribute(t_cube *cube, char **line_ptr, char *attr_is_set)
 {
 	char	*line;
 	int		type;
+	char	*err_msg;
 
 	if (*line_ptr == NULL)
-		return (1);
+		return ("Error\nCan't parse all map attributes");
+	err_msg = NULL;
 	line = *line_ptr;
 	while (*line == ' ')
 		line++;
 	type = find_attr_type(line);
-	if (attr_is_set[type] == '1')
-		type = -1;
-	if (type >= 0 && type <= 3)
-		type = set_wall_texture(cube, line + 2, type);
+	if (type >= 0 && attr_is_set[type] == '1')
+		err_msg = "Error\nMap attributes set twice";
+	else if (type >= 0 && type <= 3)
+		err_msg = set_wall_texture(cube, line + 2, type);
 	else if (type > 3)
-		type = set_color_attr(cube, line + 1, type);
+		err_msg = set_color_attr(cube, line + 1, type);
 	free(*line_ptr);
 	if (type == -1)
-		return (1);
+		return ("Error\nIncorrect attribute type");
 	attr_is_set[type] = '1';
-	return (0);
+	return (err_msg);
 }

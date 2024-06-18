@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/12 21:16:35 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/14 18:15:24 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/18 19:03:42 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,12 @@
 
 t_bool	is_valid_image(char *path)
 {
+	int	len;
+
 	if (path == NULL || *path == '\0')
+		return (FALSE);
+	len = ft_strlen(path);
+	if (len < 5 || ft_strncmp(path + len - 4, ".png", 4) != 0)
 		return (FALSE);
 	return (TRUE);
 }

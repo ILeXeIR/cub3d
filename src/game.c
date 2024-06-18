@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/17 20:10:14 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/18 20:20:48 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,6 +99,22 @@ void	draw_screen(void *param)
 	}
 	draw_minimap(cube);
 }
+
+// void	test_draw_texture(void *param)
+// {
+// 	t_cube	*cube;
+// 	int		x;
+// 	int		y;
+
+// 	cube = param;
+// 	y = -1;
+// 	while (++y < TEX_SIZE)
+// 	{
+// 		x = -1;
+// 		while (++x < TEX_SIZE)
+// 			mlx_put_pixel(cube->image, x, y, cube->textures[0][y][x]);
+// 	}
+// }
 
 void	run_game(t_cube *cube)
 {

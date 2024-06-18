@@ -1,14 +1,14 @@
 
-NO ./path_to_the_north_texture
+NO textures/wood.png
 
 
 
 F 220,     100,0       
 
-         SO./path_to_the_south_texture
-WE     ./path_to_the_west_texture 
+         SOtextures/redbrick.png
+WE     textures/greystone.png 
 C225,30,0
-EA ./path_to_the_east_texture
+EA textures/colorstone.png
 
 111111
 100001

@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/13 18:06:56 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/14 17:43:28 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/18 18:48:41 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 char	*get_map_attributes(t_cube *cube, int fd, char **line)
 {
 	char	attr_is_set[7];
+	char	*err_msg;
 
 	*line = get_next_line(fd);
 	if (*line == NULL)
@@ -23,8 +24,9 @@ char	*get_map_attributes(t_cube *cube, int fd, char **line)
 	while (ft_strncmp(attr_is_set, "111111", 6) != 0 && line != NULL)
 	{
 		skip_empty_strings(line, fd);
-		if (set_one_attribute(cube, line, attr_is_set) != 0)
-			break ;
+		err_msg = set_one_attribute(cube, line, attr_is_set);
+		if (err_msg != NULL)
+			return (err_msg);
 		*line = get_next_line(fd);
 	}
 	if (ft_strncmp(attr_is_set, "111111", 6) != 0)
