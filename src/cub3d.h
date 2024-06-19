@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/19 17:12:19 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/19 20:17:52 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,16 @@ typedef struct s_math
 	int		step[2];
 }	t_math;
 
+typedef struct s_wall
+{
+	double	distance;
+	double	step;
+	double	tex_pos;
+	int		height;
+	int		y_start;
+	int		y_stop;
+}	t_wall;
+
 typedef struct s_player
 {
 	double	pos_x;
@@ -90,6 +100,7 @@ typedef struct s_cube
 	int			ceiling_color;
 	double		cursor_x;
 	int			tex_x;
+	int			tex_y;
 }	t_cube;
 
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);

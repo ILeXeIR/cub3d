@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/11 15:29:04 by mvan-ess      #+#    #+#                 */
-/*   Updated: 2024/06/19 18:08:16 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/19 19:25:23 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,9 +80,9 @@ double	get_wall_distance(t_cube *cube, t_math *m, t_direction side)
 		wall_dist = m->side_dist[Y] - m->delta_dist[Y];
 		wall_x = cube->pc->pos_x + wall_dist * m->ray_dir[X];
 	}
-	wall_x -= (int)wall_x;
+	wall_x -= floor(wall_x);
 	cube->tex_x = (int)(wall_x * TEX_SIZE);
-	if ((side > 1 && m->ray_dir[X] < 0) || (side <= 1 && m->ray_dir[Y] < 0))
+	if ((side > 1 && m->ray_dir[X] < 0) || (side <= 1 && m->ray_dir[Y] > 0))
 		cube->tex_x = TEX_SIZE - cube->tex_x - 1;
 	return (wall_dist);
 }
