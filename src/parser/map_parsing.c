@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   map_parsing.c                                      :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 19:34:46 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/13 19:50:22 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   map_parsing.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:34:46 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/19 10:57:52 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ char	*get_map_strings(int fd, t_list **map_strings, t_cube *cube,
 		if (add_map_string(map_strings, *line, &cube->map_height) == 1)
 			return ("Error\nMalloc error add_map_string");
 		if (is_map_string(*line, &cube->map_width) == FALSE)
-			return ("Error\nMap line is incorrect");
+			return ("Error\nMap line or char is incorrect");
 		*line = get_next_line(fd);
 	}
 	if (cube->map_height < 3 || cube->map_width < 3)

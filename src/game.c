@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/19 10:34:26 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/19 14:24:05 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,18 +67,8 @@ int	get_color(t_cube *cube, uint32_t x_y[2], int start_stop[2], t_direction side
 	// else if (side == WEST)
 	// 	return (0x0066CCFF);
 	// return (0x7F11E0FF);
-	uint32_t	middle = HEIGHT / 2;
-	if (x_y[1] < middle)
-		middle -= x_y[1];
-	else if (x_y[1] > middle)
-		middle  = x_y[1] - middle;
-	int	wall_height = (start_stop[1] - start_stop[0]) / 2;
-	//double schaal = (TEX_SIZE * (start_stop[1] - start_stop[0])) / HEIGHT;
-	//int	place = schaal * middle;
-	int place = wall_height * 100 / middle;
-	//printf("x_y[1]: %d wall: %d place: %d, middle: %d\n", x_y[1], wall_height, place, middle);
-	//exit (0);
-	return (cube->textures[side][(int)place % 64][((int)(x_y[0]) % 64)]);
+	int place = x_y[1] * TEX_SIZE / (start_stop[1] - start_stop[0]);
+	return (cube->textures[side][place % 64][((int)x_y[0] % 64)]);
 }
 
 void	draw_screen(void *param)
