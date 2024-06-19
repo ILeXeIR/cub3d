@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   game.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/19 14:42:08 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   game.c                                             :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/19 17:39:32 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,24 +55,22 @@ int	get_color(t_cube *cube, uint32_t x_y[2], int start_stop[2], t_direction side
 	int		wall_height;
 	double	step;
 	int		tex_pos;
-	
-	if ((int)x_y[0] < start_stop[0] || (int)x_y[0] > start_stop[1])
+
+	if ((int)x_y[Y] < start_stop[0] || (int)x_y[Y] > start_stop[1])
 	{
 		if (start_stop[0] < 0)
 			start_stop[0] = 0;
 		if (start_stop[1] >= (int)cube->image->height)
 			start_stop[1] = cube->image->height - 1;
-		if ((int)x_y[0] < start_stop[0])
+		if ((int)x_y[Y] < start_stop[0])
 			return (cube->ceiling_color);
-		if ((int)x_y[0] > start_stop[1])
+		if ((int)x_y[Y] > start_stop[1])
 			return (cube->floor_color);
 	}
-	if (start_stop[0] <= 0)
-		printf("start: %d stop: %d\n", start_stop[0], start_stop[1]);
 	wall_height = start_stop[1] - start_stop[0];
 	step = 1.0 * TEX_SIZE / wall_height;
-	tex_pos = (int)((x_y[0] - start_stop[0]) * step);
-	return (cube->textures[side][tex_pos % TEX_SIZE][x_y[1] % TEX_SIZE]);
+	tex_pos = (int)((x_y[Y] - start_stop[0]) * step);
+	return (cube->textures[side][tex_pos % TEX_SIZE][cube->tex_x]);
 }
 
 void	draw_screen(void *param)
@@ -88,8 +86,8 @@ void	draw_screen(void *param)
 	while (x_y[X] < cube->image->width)
 	{
 		wall = raycasting(cube, x_y[X], &side);
-		if (wall <= 1)
-			wall = (int)cube->image->height;
+		if (wall == 0)
+			wall = INT_MAX;
 		else
 			wall = (int)(cube->image->height / wall);
 		start_stop[0] = (cube->image->height - wall) / 2;
