@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   cub3d.h                                            :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/18 20:21:40 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/19 08:26:22 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,18 @@ typedef enum e_directions
 	WEST = 2,
 	EAST = 3
 }	t_direction;
+
+typedef struct s_minimap // bonus
+{
+	int		size;
+	double	start_map_x;
+	double	start_map_y;
+	double	map_x;
+	double	map_y;
+	int		start_pc_x;
+	int		start_pc_y;
+	int		color;
+}	t_minimap;
 
 typedef struct s_math
 {
