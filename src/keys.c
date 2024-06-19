@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   keys.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/12 08:00:27 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/19 17:16:24 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   keys.c                                             :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/12 08:00:27 by mvan-ess      #+#    #+#                 */
+/*   Updated: 2024/06/19 21:06:27 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@ void	move_straight(t_cube *cube, double speed)
 	int			y_new;
 
 	pc = cube->pc;
-	x_new = (int)(pc->pos_x + pc->dir_x * speed);
-	y_new = (int)(pc->pos_y + pc->dir_y * speed);
+	x_new = (int)(pc->pos_x + 8 * pc->dir_x * speed);
+	y_new = (int)(pc->pos_y + 8 * pc->dir_y * speed);
 	if (cube->map[(int)pc->pos_y][x_new] == '0')
 		pc->pos_x += (pc->dir_x * speed);
 	if (cube->map[y_new][(int)pc->pos_x] == '0')
@@ -43,8 +43,8 @@ void	move_sideways(t_cube *cube, double speed)
 	int			y_new;
 
 	pc = cube->pc;
-	x_new = (int)(pc->pos_x + pc->plane_x * speed);
-	y_new = (int)(pc->pos_y + pc->plane_y * speed);
+	x_new = (int)(pc->pos_x + 12 * pc->plane_x * speed);
+	y_new = (int)(pc->pos_y + 12 * pc->plane_y * speed);
 	if (cube->map[(int)pc->pos_y][x_new] == '0')
 		pc->pos_x += (pc->plane_x * speed);
 	if (cube->map[y_new][(int)pc->pos_x] == '0')

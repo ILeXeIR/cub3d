@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/19 20:17:52 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/19 21:06:32 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@
 # include "libft.h"
 # include "MLX42.h"
 
-# define WIDTH 1200
-# define HEIGHT 800
+# define WIDTH 2400
+# define HEIGHT 1600
 # define SPEED 0.05
 # define X 1
 # define Y 0
