@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/11 15:29:04 by mvan-ess      #+#    #+#                 */
-/*   Updated: 2024/06/19 17:47:18 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/19 18:08:16 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,19 +72,18 @@ double	get_wall_distance(t_cube *cube, t_math *m, t_direction side)
 
 	if (side > 1)
 	{
-		wall_dist = m->side_dist[X] - m->side_dist[X];
+		wall_dist = m->side_dist[X] - m->delta_dist[X];
 		wall_x = cube->pc->pos_y + wall_dist * m->ray_dir[Y];
 	}
 	else
 	{
-		wall_dist = m->side_dist[Y] - m->side_dist[Y];
+		wall_dist = m->side_dist[Y] - m->delta_dist[Y];
 		wall_x = cube->pc->pos_x + wall_dist * m->ray_dir[X];
 	}
 	wall_x -= (int)wall_x;
 	cube->tex_x = (int)(wall_x * TEX_SIZE);
 	if ((side > 1 && m->ray_dir[X] < 0) || (side <= 1 && m->ray_dir[Y] < 0))
 		cube->tex_x = TEX_SIZE - cube->tex_x - 1;
-	// printf("Dist: %f, x: %f\n", wall_dist, wall_x);
 	return (wall_dist);
 }
 
@@ -92,7 +91,6 @@ double	raycasting(t_cube *cube, uint32_t x, t_direction *side)
 {
 	t_math	m;
 	int		hit;
-	double	wall_dist;
 
 	m.map[X] = (int)cube->pc->pos_x;
 	m.map[Y] = (int)cube->pc->pos_y;
@@ -108,10 +106,5 @@ double	raycasting(t_cube *cube, uint32_t x, t_direction *side)
 		if (cube->map[m.map[Y]][m.map[X]] != '0')
 			hit = 1;
 	}
-	if (*side > 1)
-		wall_dist = m.side_dist[X] - m.side_dist[X];
-	else
-		wall_dist = m.side_dist[Y] - m.side_dist[Y];
-	printf("Dist: %f\n", wall_dist);
 	return (get_wall_distance(cube, &m, *side));
 }
