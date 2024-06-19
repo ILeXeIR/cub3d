@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   game.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/18 20:20:48 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   game.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/19 10:34:26 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,23 +50,35 @@ void	handle_cursor(double xpos, double ypos, void *param)
 		rotate_camera(cube, -SPEED);
 }
 
-int	get_color(t_cube *cube, int y, int start_stop[2], t_direction side)
+int	get_color(t_cube *cube, uint32_t x_y[2], int start_stop[2], t_direction side)
 {
 	if (start_stop[0] < 0)
 		start_stop[0] = 0;
 	if (start_stop[1] >= (int)cube->image->height)
 		start_stop[1] = cube->image->height - 1;
-	if (y < (start_stop[0]))
+	if ((int)x_y[0] < (start_stop[0]))
 		return (cube->ceiling_color);
-	if (y > (start_stop[1]))
+	if ((int)x_y[0] > (start_stop[1]))
 		return (cube->floor_color);
-	if (side == NORTH)
-		return (0x006633FF);
-	else if (side == SOUTH)
-		return (0x9C5432FF);
-	else if (side == WEST)
-		return (0x0066CCFF);
-	return (0x7F11E0FF);
+	// if (side == NORTH)
+	// 	return (0x006633FF);
+	// else if (side == SOUTH)
+	// 	return (0x9C5432FF);
+	// else if (side == WEST)
+	// 	return (0x0066CCFF);
+	// return (0x7F11E0FF);
+	uint32_t	middle = HEIGHT / 2;
+	if (x_y[1] < middle)
+		middle -= x_y[1];
+	else if (x_y[1] > middle)
+		middle  = x_y[1] - middle;
+	int	wall_height = (start_stop[1] - start_stop[0]) / 2;
+	//double schaal = (TEX_SIZE * (start_stop[1] - start_stop[0])) / HEIGHT;
+	//int	place = schaal * middle;
+	int place = wall_height * 100 / middle;
+	//printf("x_y[1]: %d wall: %d place: %d, middle: %d\n", x_y[1], wall_height, place, middle);
+	//exit (0);
+	return (cube->textures[side][(int)place % 64][((int)(x_y[0]) % 64)]);
 }
 
 void	draw_screen(void *param)
@@ -92,7 +104,7 @@ void	draw_screen(void *param)
 		while (x_y[Y] < cube->image->height)
 		{
 			mlx_put_pixel(cube->image, x_y[X], x_y[Y],
-				get_color(cube, x_y[Y], start_stop, side));
+				get_color(cube, x_y, start_stop, side));
 			x_y[Y]++;
 		}
 		x_y[X]++;

@@ -23,7 +23,7 @@ SOURCES = main.c game.c math.c minimap.c keys.c \
 
 OBJECTS = $(addprefix $(OBJ_DIR)/, $(SOURCES:.c=.o))
 
-CFLAGS += -Wall -Wextra -Werror -Ofast
+CFLAGS += -Wall -Wextra -Werror -Ofast -g3
 
 all: $(NAME)
 
