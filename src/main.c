@@ -1,17 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   main.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 16:31:45 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/18 18:49:48 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 16:31:45 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/19 17:13:08 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+/**
+ * @brief frees the map
+*/
 void	free_cube_strings(t_cube *cube)
 {
 	int	i;
@@ -25,6 +28,11 @@ void	free_cube_strings(t_cube *cube)
 	}
 }
 
+/**
+ * @brief clean program and exit program;
+ * @param code exit code, bigger than 2 when closing window;
+ * @param erro_msg string with error message;
+*/
 void	clean_and_exit(t_cube *cube, int code, char *err_msg)
 {
 	if (err_msg != NULL)

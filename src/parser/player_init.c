@@ -1,17 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   player_init.c                                      :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 19:35:30 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/14 18:20:09 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   player_init.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:35:30 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/19 18:12:09 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
+/**
+ * @brief takes direction and sets corresponding number;
+ * @return int with corresponding number;
+*/
 int	get_char_index(char *str, char ch)
 {
 	int	i;
@@ -24,6 +28,9 @@ int	get_char_index(char *str, char ch)
 	return (i);
 }
 
+/**
+ * @brief sets player position, dir, and plany;
+*/
 void	init_pc(t_player *pc, int x, int y, int dir)
 {
 	const double	*preset;
@@ -40,6 +47,10 @@ void	init_pc(t_player *pc, int x, int y, int dir)
 	// printf("x: %f, y: %f\ndir_x: %f, dir_y: %f\nplane_x: %f, plane_y %f\n", pc->pos_x, pc->pos_y, pc->dir_x, pc->dir_y, pc->plane_x, pc->plane_y);
 }
 
+/**
+ * @brief search for player in map and saves location/direction;
+ * @return error msg or NULL by success;
+*/
 char	*find_pc(t_cube *cube, t_player *pc)
 {
 	int	x;

@@ -1,17 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   map_attributes.c                                   :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/12 21:20:11 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/18 20:13:18 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   map_attributes.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/12 21:20:11 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/19 17:43:08 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
+/**
+ * @brief checks direction of wall texture;
+ * @return type of direction, -1 when not found;
+*/
 int	find_attr_type(char *line)
 {
 	const char	attrs[6][3] = {"NO\0", "SO\0", "WE\0", "EA\0", "F\0", "C\0"};
@@ -27,6 +31,10 @@ int	find_attr_type(char *line)
 	return (-1);
 }
 
+/**
+ * @brief validate texture and saves convert colors in double array;
+ * @return error msg or NULL by success;
+*/
 char	*save_texture(mlx_texture_t *texture, int32_t tex[TEX_SIZE][TEX_SIZE])
 {
 	int	x;
@@ -53,6 +61,11 @@ char	*save_texture(mlx_texture_t *texture, int32_t tex[TEX_SIZE][TEX_SIZE])
 	return (NULL);
 }
 
+/**
+ * @brief get right path and load png in texture;
+ * @param type corresponding direction of path to wall texture; 
+ * @return error msg or NULL is success;
+*/
 char	*set_wall_texture(t_cube *cube, char *line, int type)
 {
 	char			*path;
@@ -76,6 +89,11 @@ char	*set_wall_texture(t_cube *cube, char *line, int type)
 	return (err_msg);
 }
 
+/**
+ * @brief validate line with numbers;
+ * @param rgb saves colors;
+ * @return 0 when success, -1 when error;
+*/
 int	parse_colors(char *line, int rgb[3])
 {
 	int	i;
@@ -104,6 +122,11 @@ int	parse_colors(char *line, int rgb[3])
 	return (0);
 }
 
+/**
+ * @brief checks numbers for color of floor / ceiling and saves it;
+ * @param type bigger than 3, ceiling or floor;
+ * @return error msg or NULL by success;
+*/
 char	*set_color_attr(t_cube *cube, char *line, int type)
 {
 	int	rgb[3];
@@ -117,6 +140,11 @@ char	*set_color_attr(t_cube *cube, char *line, int type)
 	return (NULL);
 }
 
+/**
+ * @brief all aspects from the attributes and saves right value;
+ * @param attr_is_set collection to save  when a attribute is found;
+ * @return error msg or NULL by success;
+*/
 char	*set_one_attribute(t_cube *cube, char **line_ptr, char *attr_is_set)
 {
 	char	*line;

@@ -1,17 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   validators.c                                       :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/12 21:16:35 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/18 19:03:42 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   validators.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/12 21:16:35 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/19 18:09:37 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
+/**
+ * @brief validate path name if the file is .png;
+ * @return 0 if not, 1 by success;
+*/
 t_bool	is_valid_image(char *path)
 {
 	int	len;
@@ -24,6 +28,9 @@ t_bool	is_valid_image(char *path)
 	return (TRUE);
 }
 
+/**
+ * @brief checks row of map if surrounding by walls;
+*/
 t_bool	is_valid_row(char *row, int len)
 {
 	int	i;
@@ -43,6 +50,10 @@ t_bool	is_valid_row(char *row, int len)
 	return (TRUE);
 }
 
+/**
+ * @brief checks if there is a '0' (floor) in a corner;
+ * @return 1 if true, 0 if not;
+*/
 int	check_corner(t_cube *cube, int x, int y)
 {
 	if (x < 0 || x >= cube->map_width)
@@ -54,6 +65,10 @@ int	check_corner(t_cube *cube, int x, int y)
 	return (0);
 }
 
+/**
+ * @brief checks all corners of map if wall is complete;
+ * @return error msg or NULL by success;
+*/
 char	*check_corners(t_cube *cube)
 {
 	int	x;
@@ -80,6 +95,10 @@ char	*check_corners(t_cube *cube)
 	return (NULL);
 }
 
+/**
+ * @brief validates the map;
+ * @return error msg or NULL by success;
+*/
 char	*validate_map(t_cube *cube)
 {
 	int		i;

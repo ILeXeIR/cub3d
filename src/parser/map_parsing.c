@@ -6,12 +6,23 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:34:46 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/19 10:57:52 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/19 18:22:29 by mvan-ess         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:34:46 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/19 17:50:29 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
+/**
+ * @brief creates a new node and ands to the back;
+ * @return 0 by succes, 1 by malloc fail;
+*/
 int	add_map_string(t_list **map_strings, char *line, int *len)
 {
 	t_list	*new_node;
@@ -27,6 +38,10 @@ int	add_map_string(t_list **map_strings, char *line, int *len)
 	return (0);
 }
 
+/**
+ * @brief copys the mapline;
+ * @return copied line or NULL if malloc fails;
+*/
 char	*create_map_line(char *src, int len)
 {
 	char	*line;
@@ -47,6 +62,10 @@ char	*create_map_line(char *src, int len)
 	return (line);
 }
 
+/**
+ * @brief creates a map with lines from linked list;
+ * @return error msg or NULL by success;
+*/
 char	*create_map(t_cube *cube, t_list *map_strings)
 {
 	int		i;
@@ -70,6 +89,11 @@ char	*create_map(t_cube *cube, t_list *map_strings)
 	return (find_pc(cube, cube->pc));
 }
 
+/**
+ * @brief validate line of map on char and width;
+ * @param width pointer to save the highest founded width;
+ * @return 0 by error, 1 by succes;
+*/
 t_bool	is_map_string(char *line, int *width)
 {
 	int	i;
@@ -86,6 +110,10 @@ t_bool	is_map_string(char *line, int *width)
 	return (TRUE);
 }
 
+/**
+ * @brief creates a linked list with file information;
+ * @return error msg or NULL by success;
+*/
 char	*get_map_strings(int fd, t_list **map_strings, t_cube *cube,
 						char **line)
 {

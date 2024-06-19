@@ -1,17 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   keys.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/12 08:00:27 by mvan-ess      #+#    #+#                 */
-/*   Updated: 2024/06/17 18:10:13 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   keys.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/12 08:00:27 by mvan-ess          #+#    #+#             */
+/*   Updated: 2024/06/19 17:16:24 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+/**
+ * @brief calculate the new position of the player while moving ahead/back;
+ * @param speed positive or negative speed of ahead/back direction;
+*/
 void	move_straight(t_cube *cube, double speed)
 {
 	t_player	*pc;
@@ -28,6 +32,10 @@ void	move_straight(t_cube *cube, double speed)
 	// printf("x: %f y: %f dirx: %f diry: %f planex: %f planey: %f\n", pc->pos_x, pc->pos_y, pc->dir_x, pc->dir_y, pc->plane_x, pc->plane_y);
 }
 
+/**
+ * @brief calculate the new position of the player while moving left/right;
+ * @param speed positive or negative speed of left/right direction;
+*/
 void	move_sideways(t_cube *cube, double speed)
 {
 	t_player	*pc;
@@ -44,6 +52,10 @@ void	move_sideways(t_cube *cube, double speed)
 	// printf("x: %f y: %f dirx: %f diry: %f planex: %f planey: %f\n", pc->pos_x, pc->pos_y, pc->dir_x, pc->dir_y, pc->plane_x, pc->plane_y);
 }
 
+/**
+ * @brief rotates the camera, change player plane and direction point;
+ * @param rot positive or negative speed of rotating direction; 
+*/
 void	rotate_camera(t_cube *cube, double rot)
 {
 	double	plane_x;

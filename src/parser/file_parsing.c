@@ -1,17 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   file_parsing.c                                     :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/13 18:06:56 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/18 18:48:41 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   file_parsing.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/13 18:06:56 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/19 17:28:12 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
+/**
+ * @brief goes through all lines and collect all data;
+ * @param line double array to last line found in file;
+ * @return error msg or NULL by success;
+*/
 char	*get_map_attributes(t_cube *cube, int fd, char **line)
 {
 	char	attr_is_set[7];
@@ -35,6 +40,11 @@ char	*get_map_attributes(t_cube *cube, int fd, char **line)
 	return (NULL);
 }
 
+/**
+ * @brief seperates validation in diffend parts;
+ * @param map_strings attributes and map in linked list;
+ * @return string with error msg or NULL with success;
+*/
 char	*process_file_strings(int fd, t_cube *cube, t_list **map_strings)
 {
 	char	*line;
@@ -53,6 +63,10 @@ char	*process_file_strings(int fd, t_cube *cube, t_list **map_strings)
 	return ("Error\nNo lines allowed after map");
 }
 
+/**
+ * @brief opens and validates the giving map and attributes, exits program by error;
+ * @param filepath to the map;
+*/
 void	parse_map(t_cube *cube, char *filepath)
 {
 	int		fd;

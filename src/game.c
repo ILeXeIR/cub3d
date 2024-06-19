@@ -1,12 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   game.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/19 17:39:32 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   game.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/19 18:22:37 by mvan-ess         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/19 17:17:38 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +78,29 @@ int	get_color(t_cube *cube, uint32_t x_y[2], int start_stop[2], t_direction side
 	step = 1.0 * TEX_SIZE / wall_height;
 	tex_pos = (int)((x_y[Y] - start_stop[0]) * step);
 	return (cube->textures[side][tex_pos % TEX_SIZE][cube->tex_x]);
+int	get_color(t_cube *cube, uint32_t x_y[2], int start_stop[2], t_direction side)
+{
+	int		wall_height;
+	double	step;
+	int		tex_pos;
+	
+	if ((int)x_y[0] < start_stop[0] || (int)x_y[0] > start_stop[1])
+	{
+		if (start_stop[0] < 0)
+			start_stop[0] = 0;
+		if (start_stop[1] >= (int)cube->image->height)
+			start_stop[1] = cube->image->height - 1;
+		if ((int)x_y[0] < start_stop[0])
+			return (cube->ceiling_color);
+		if ((int)x_y[0] > start_stop[1])
+			return (cube->floor_color);
+	}
+	if (start_stop[0] <= 0)
+		printf("start: %d stop: %d\n", start_stop[0], start_stop[1]);
+	wall_height = start_stop[1] - start_stop[0];
+	step = 1.0 * TEX_SIZE / wall_height;
+	tex_pos = (int)((x_y[0] - start_stop[0]) * step);
+	return (cube->textures[side][tex_pos % TEX_SIZE][x_y[1] % TEX_SIZE]);
 }
 
 void	draw_screen(void *param)
@@ -96,6 +126,7 @@ void	draw_screen(void *param)
 		while (x_y[Y] < cube->image->height)
 		{
 			mlx_put_pixel(cube->image, x_y[X], x_y[Y],
+				get_color(cube, x_y, start_stop, side));
 				get_color(cube, x_y, start_stop, side));
 			x_y[Y]++;
 		}
