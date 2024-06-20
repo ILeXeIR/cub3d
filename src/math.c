@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   math.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/11 15:29:04 by mvan-ess      #+#    #+#                 */
-/*   Updated: 2024/06/19 19:25:23 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   math.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/11 15:29:04 by mvan-ess          #+#    #+#             */
+/*   Updated: 2024/06/20 15:47:32 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	set_delta_dist(t_math *m)
+static void	set_delta_dist(t_math *m)
 {
 	if (m->ray_dir[X] == 0)
 		m->delta_dist[X] = 1e30;
@@ -24,7 +24,7 @@ void	set_delta_dist(t_math *m)
 		m->delta_dist[Y] = fabs(1.0 / m->ray_dir[Y]);
 }
 
-void	find_next_line(t_math *m, double pos_x, double pos_y)
+static void	find_next_line(t_math *m, double pos_x, double pos_y)
 {
 	if (m->ray_dir[X] < 0)
 	{
@@ -48,7 +48,7 @@ void	find_next_line(t_math *m, double pos_x, double pos_y)
 	}
 }
 
-t_direction	find_wall(t_math *m)
+static t_direction	find_wall(t_math *m)
 {
 	if (m->side_dist[X] < m->side_dist[Y])
 	{
@@ -65,7 +65,7 @@ t_direction	find_wall(t_math *m)
 	return (SOUTH);
 }
 
-double	get_wall_distance(t_cube *cube, t_math *m, t_direction side)
+static double	get_wall_distance(t_cube *cube, t_math *m, t_direction side)
 {
 	double	wall_dist;
 	double	wall_x;

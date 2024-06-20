@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:35:30 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/19 18:12:09 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/20 15:44:28 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
  * @brief takes direction and sets corresponding number;
  * @return int with corresponding number;
 */
-int	get_char_index(char *str, char ch)
+static int	get_char_index(char *str, char ch)
 {
 	int	i;
 
@@ -31,7 +31,7 @@ int	get_char_index(char *str, char ch)
 /**
  * @brief sets player position, dir, and plany;
 */
-void	init_pc(t_player *pc, int x, int y, int dir)
+static void	init_pc(t_player *pc, int x, int y, int dir)
 {
 	const double	*preset;
 	const double	presets[4][4] = {{0, 1, -0.66, 0}, {0, -1, 0.66, 0}, \
@@ -44,7 +44,6 @@ void	init_pc(t_player *pc, int x, int y, int dir)
 	pc->dir_y = preset[1];
 	pc->plane_x = preset[2];
 	pc->plane_y = preset[3];
-	// printf("x: %f, y: %f\ndir_x: %f, dir_y: %f\nplane_x: %f, plane_y %f\n", pc->pos_x, pc->pos_y, pc->dir_x, pc->dir_y, pc->plane_x, pc->plane_y);
 }
 
 /**

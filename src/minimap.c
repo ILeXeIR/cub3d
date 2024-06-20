@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 18:13:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/19 08:26:11 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/20 15:47:47 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 /**
  * @return gives color nr depending on floor / wall
 */
-int	color_map(char c)
+static int	color_map(char c)
 {
 	if (c == '1')
 		return (0x00000033);
@@ -25,7 +25,7 @@ int	color_map(char c)
 /**
  * @brief draws the dir of view from player;
 */
-void	draw_line(t_cube *cube, t_minimap mm, int color, int weight)
+static void	draw_line(t_cube *cube, t_minimap mm, int color, int weight)
 {
 	int	x;
 	int	y;
@@ -47,7 +47,7 @@ void	draw_line(t_cube *cube, t_minimap mm, int color, int weight)
 /**
  * @brief draws the player middle in the minimap and the dir of view;
 */
-void	draw_player(t_cube *cube, t_minimap mm)
+static void	draw_player(t_cube *cube, t_minimap mm)
 {
 	int	line;
 	int	map_size;
@@ -76,7 +76,7 @@ void	draw_player(t_cube *cube, t_minimap mm)
  * @brief calculates the map size and map part relative to the player;
  * @param mm pointer to store all the data of the minimap;
 */
-void	get_start_minimap(t_cube *cube, t_minimap *mm)
+static void	get_start_minimap(t_cube *cube, t_minimap *mm)
 {
 	if (WIDTH < HEIGHT)
 		mm->size = WIDTH / 3;

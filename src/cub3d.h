@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   cub3d.h                                            :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/19 21:06:32 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/20 15:46:41 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,6 +118,7 @@ int32_t	get_color_parser(int32_t r, int32_t g, int32_t b, int32_t a);
 t_bool	is_empty_string(char *line);
 void	skip_empty_strings(char **line, int fd);
 void	copy_column(char *row, char **map, int x, int len);
+int		find_attr_type(char *line);
 
 char	*create_map(t_cube *cube, t_list *map_strings);
 char	*get_map_strings(int fd, t_list **map_strings, t_cube *cube,
@@ -130,8 +131,10 @@ char	*validate_map(t_cube *cube);
 void	draw_minimap(t_cube *cube);
 
 // keys
-void	move_straight(t_cube *cube, double speed);
-void	move_sideways(t_cube *cube, double speed);
-void	rotate_camera(t_cube *cube, double rot);
+// void	move_straight(t_cube *cube, double speed);
+// void	move_sideways(t_cube *cube, double speed);
+// void	rotate_camera(t_cube *cube, double rot);
+void	handle_cursor(double xpos, double ypos, void *param);
+void	handle_keys(void *param);
 
 #endif

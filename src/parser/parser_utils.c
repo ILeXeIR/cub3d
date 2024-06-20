@@ -6,11 +6,30 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 21:17:08 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/19 18:15:05 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/20 15:44:59 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
+
+/**
+ * @brief checks direction of wall texture;
+ * @return type of direction, -1 when not found;
+*/
+int	find_attr_type(char *line)
+{
+	const char	attrs[6][3] = {"NO\0", "SO\0", "WE\0", "EA\0", "F\0", "C\0"};
+	int			type;
+
+	type = 0;
+	while (type < 6)
+	{
+		if (ft_strncmp(line, attrs[type], ft_strlen(attrs[type])) == 0)
+			return (type);
+		type++;
+	}
+	return (-1);
+}
 
 /**
  * @brief convert rgb to hex;

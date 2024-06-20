@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:45 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/19 17:13:08 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/20 15:47:15 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 /**
  * @brief frees the map
 */
-void	free_cube_strings(t_cube *cube)
+static void	free_cube_strings(t_cube *cube)
 {
 	int	i;
 

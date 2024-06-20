@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   map_parsing.c                                      :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 19:34:46 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/19 18:38:37 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   map_parsing.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:34:46 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/20 15:48:10 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
  * @brief creates a new node and ands to the back;
  * @return 0 by succes, 1 by malloc fail;
 */
-int	add_map_string(t_list **map_strings, char *line, int *len)
+static int	add_map_string(t_list **map_strings, char *line, int *len)
 {
 	t_list	*new_node;
 
@@ -35,7 +35,7 @@ int	add_map_string(t_list **map_strings, char *line, int *len)
  * @brief copys the mapline;
  * @return copied line or NULL if malloc fails;
 */
-char	*create_map_line(char *src, int len)
+static char	*create_map_line(char *src, int len)
 {
 	char	*line;
 	int		i;
@@ -64,16 +64,13 @@ char	*create_map(t_cube *cube, t_list *map_strings)
 	int		i;
 	char	*line;
 
-	// printf("H: %d, W: %d\n", cube->map_height, cube->map_width);
 	cube->map = (char **)malloc(cube->map_height * sizeof(char *));
 	if (cube->map == NULL)
 		return ("Error\nMalloc error create_map");
 	i = 0;
-	// printf("MAP:\n");
 	while (i < cube->map_height)
 	{
 		line = create_map_line((char *)map_strings->content, cube->map_width);
-		// printf("%s\n", line);
 		cube->map[i++] = line;
 		if (line == NULL)
 			return ("Error\nMalloc error create_map");
@@ -87,7 +84,7 @@ char	*create_map(t_cube *cube, t_list *map_strings)
  * @param width pointer to save the highest founded width;
  * @return 0 by error, 1 by succes;
 */
-t_bool	is_map_string(char *line, int *width)
+static t_bool	is_map_string(char *line, int *width)
 {
 	int	i;
 

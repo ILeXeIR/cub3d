@@ -6,43 +6,24 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 21:20:11 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/19 17:43:08 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/20 15:49:46 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
 /**
- * @brief checks direction of wall texture;
- * @return type of direction, -1 when not found;
-*/
-int	find_attr_type(char *line)
-{
-	const char	attrs[6][3] = {"NO\0", "SO\0", "WE\0", "EA\0", "F\0", "C\0"};
-	int			type;
-
-	type = 0;
-	while (type < 6)
-	{
-		if (ft_strncmp(line, attrs[type], ft_strlen(attrs[type])) == 0)
-			return (type);
-		type++;
-	}
-	return (-1);
-}
-
-/**
  * @brief validate texture and saves convert colors in double array;
  * @return error msg or NULL by success;
 */
-char	*save_texture(mlx_texture_t *texture, int32_t tex[TEX_SIZE][TEX_SIZE])
+static char	*save_texture(mlx_texture_t *text, int32_t tex[TEX_SIZE][TEX_SIZE])
 {
 	int	x;
 	int	y;
 	int	i;
 	int	rgba[4];
 
-	if (texture->height < TEX_SIZE || texture->width < TEX_SIZE)
+	if (text->height < TEX_SIZE || text->width < TEX_SIZE)
 		return ("Error\nTexture is too small");
 	y = -1;
 	while (++y < TEX_SIZE)
@@ -50,11 +31,11 @@ char	*save_texture(mlx_texture_t *texture, int32_t tex[TEX_SIZE][TEX_SIZE])
 		x = -1;
 		while (++x < TEX_SIZE)
 		{
-			i = 4 * (texture->width * y + x);
-			rgba[0] = texture->pixels[i];
-			rgba[1] = texture->pixels[i + 1];
-			rgba[2] = texture->pixels[i + 2];
-			rgba[3] = texture->pixels[i + 3];
+			i = 4 * (text->width * y + x);
+			rgba[0] = text->pixels[i];
+			rgba[1] = text->pixels[i + 1];
+			rgba[2] = text->pixels[i + 2];
+			rgba[3] = text->pixels[i + 3];
 			tex[y][x] = get_color_parser(rgba[0], rgba[1], rgba[2], rgba[3]);
 		}
 	}
@@ -66,7 +47,7 @@ char	*save_texture(mlx_texture_t *texture, int32_t tex[TEX_SIZE][TEX_SIZE])
  * @param type corresponding direction of path to wall texture; 
  * @return error msg or NULL is success;
 */
-char	*set_wall_texture(t_cube *cube, char *line, int type)
+static char	*set_wall_texture(t_cube *cube, char *line, int type)
 {
 	char			*path;
 	mlx_texture_t	*texture;
@@ -94,7 +75,7 @@ char	*set_wall_texture(t_cube *cube, char *line, int type)
  * @param rgb saves colors;
  * @return 0 when success, -1 when error;
 */
-int	parse_colors(char *line, int rgb[3])
+static int	parse_colors(char *line, int rgb[3])
 {
 	int	i;
 	int	num;
@@ -127,7 +108,7 @@ int	parse_colors(char *line, int rgb[3])
  * @param type bigger than 3, ceiling or floor;
  * @return error msg or NULL by success;
 */
-char	*set_color_attr(t_cube *cube, char *line, int type)
+static char	*set_color_attr(t_cube *cube, char *line, int type)
 {
 	int	rgb[3];
 

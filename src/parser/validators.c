@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 21:16:35 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/19 18:09:37 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/20 15:48:20 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ t_bool	is_valid_image(char *path)
 /**
  * @brief checks row of map if surrounding by walls;
 */
-t_bool	is_valid_row(char *row, int len)
+static t_bool	is_valid_row(char *row, int len)
 {
 	int	i;
 
@@ -54,7 +54,7 @@ t_bool	is_valid_row(char *row, int len)
  * @brief checks if there is a '0' (floor) in a corner;
  * @return 1 if true, 0 if not;
 */
-int	check_corner(t_cube *cube, int x, int y)
+static int	check_corner(t_cube *cube, int x, int y)
 {
 	if (x < 0 || x >= cube->map_width)
 		return (0);
@@ -69,7 +69,7 @@ int	check_corner(t_cube *cube, int x, int y)
  * @brief checks all corners of map if wall is complete;
  * @return error msg or NULL by success;
 */
-char	*check_corners(t_cube *cube)
+static char	*check_corners(t_cube *cube)
 {
 	int	x;
 	int	y;

@@ -6,55 +6,11 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/20 14:35:20 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/20 15:46:07 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
-/**
- * @brief hook to register key movement;
-*/
-void	handle_keys(void *param)
-{
-	t_cube	*cube;
-
-	cube = param;
-	if (mlx_is_key_down(cube->mlx, MLX_KEY_ESCAPE))
-		mlx_close_window(cube->mlx);
-	if (mlx_is_key_down(cube->mlx, MLX_KEY_W))
-		move_straight(cube, SPEED);
-	if (mlx_is_key_down(cube->mlx, MLX_KEY_S))
-		move_straight(cube, -SPEED);
-	if (mlx_is_key_down(cube->mlx, MLX_KEY_D))
-		move_sideways(cube, SPEED);
-	if (mlx_is_key_down(cube->mlx, MLX_KEY_A))
-		move_sideways(cube, -SPEED);
-	if (mlx_is_key_down(cube->mlx, MLX_KEY_RIGHT))
-		rotate_camera(cube, SPEED);
-	if (mlx_is_key_down(cube->mlx, MLX_KEY_LEFT))
-		rotate_camera(cube, -SPEED);
-}
-
-/**
- * @brief hook to register cursor movement;
-*/
-void	handle_cursor(double xpos, double ypos, void *param)
-{
-	t_cube	*cube;
-	double	delta_x;
-
-	cube = param;
-	if (cube->cursor_x == xpos)
-		return ;
-	(void)ypos;
-	delta_x = xpos - cube->cursor_x;
-	cube->cursor_x = xpos;
-	if (delta_x > 0)
-		rotate_camera(cube, SPEED);
-	else if (delta_x < 0)
-		rotate_camera(cube, -SPEED);
-}
 
 /**
  * @brief checks which color, ceiling, floor or wall;

@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/13 18:06:56 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/19 17:28:12 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/20 15:45:24 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
  * @param line double array to last line found in file;
  * @return error msg or NULL by success;
 */
-char	*get_map_attributes(t_cube *cube, int fd, char **line)
+static char	*get_map_attributes(t_cube *cube, int fd, char **line)
 {
 	char	attr_is_set[7];
 	char	*err_msg;
@@ -45,7 +45,7 @@ char	*get_map_attributes(t_cube *cube, int fd, char **line)
  * @param map_strings attributes and map in linked list;
  * @return string with error msg or NULL with success;
 */
-char	*process_file_strings(int fd, t_cube *cube, t_list **map_strings)
+static char	*process_file_strings(int fd, t_cube *cube, t_list **map_strings)
 {
 	char	*line;
 	char	*err_msg;
@@ -64,7 +64,8 @@ char	*process_file_strings(int fd, t_cube *cube, t_list **map_strings)
 }
 
 /**
- * @brief opens and validates the giving map and attributes, exits program by error;
+ * @brief opens and validates the giving map and attributes, 
+ * exits program by error;
  * @param filepath to the map;
 */
 void	parse_map(t_cube *cube, char *filepath)
@@ -89,8 +90,4 @@ void	parse_map(t_cube *cube, char *filepath)
 		err_msg = validate_map(cube);
 	if (err_msg != NULL)
 		clean_and_exit(cube, 1, err_msg);
-	// for (int i = 0; i < cube->map_height; i++)
-	// 	printf("%s|\n", cube->map[i]);
-	// printf("Walls\nN: %s\nS: %s\nW: %s\nE: %s\n", cube->textures[0], cube->textures[1], cube->textures[2], cube->textures[3]);
-	// printf("Floor: %X\nCeiling: %X\n", cube->floor_color, cube->ceiling_color);
 }
