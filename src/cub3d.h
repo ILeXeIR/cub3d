@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/20 16:16:29 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/20 18:08:32 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,6 @@
 # define X 1
 # define Y 0
 # define MM_PIXEL 50
-# define TEX_SIZE 64
 
 typedef enum e_bool
 {
@@ -89,18 +88,18 @@ typedef struct s_player
 
 typedef struct s_cube
 {
-	mlx_t		*mlx;
-	mlx_image_t	*image;
-	char		**map;
-	int			map_width;
-	int			map_height;
-	t_player	*pc;
-	int32_t		textures[4][TEX_SIZE][TEX_SIZE];
-	int			floor_color;
-	int			ceiling_color;
-	double		cursor_x;
-	int			tex_x;
-	int			tex_y;
+	mlx_t			*mlx;
+	mlx_image_t		*image;
+	char			**map;
+	int				map_width;
+	int				map_height;
+	t_player		*pc;
+	mlx_texture_t	*textures[4];
+	int				floor_color;
+	int				ceiling_color;
+	double			cursor_x;
+	int				tex_x;
+	int				tex_y;
 }	t_cube;
 
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);

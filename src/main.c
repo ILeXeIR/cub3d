@@ -1,21 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/10 16:31:45 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/20 15:47:15 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   main.c                                             :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/10 16:31:45 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/20 16:51:42 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 /**
- * @brief frees the map
+ * @brief frees the t_cube struct
 */
-static void	free_cube_strings(t_cube *cube)
+static void	free_cube_struct(t_cube *cube)
 {
 	int	i;
 
@@ -25,6 +25,12 @@ static void	free_cube_strings(t_cube *cube)
 		while (i < cube->map_height && cube->map[i] != NULL)
 			free(cube->map[i++]);
 		free(cube->map);
+	}
+	i = -1;
+	while (++i < 4)
+	{
+		if (cube->textures[i] != NULL)
+			mlx_delete_texture(cube->textures[i]);
 	}
 }
 
@@ -37,7 +43,7 @@ void	clean_and_exit(t_cube *cube, int code, char *err_msg)
 {
 	if (err_msg != NULL)
 		ft_putendl_fd(err_msg, 2);
-	free_cube_strings(cube);
+	free_cube_struct(cube);
 	if (code >= 2)
 	{
 		mlx_close_window(cube->mlx);
