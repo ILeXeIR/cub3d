@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   game.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/20 18:08:36 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   game.c                                             :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/20 19:07:31 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ int32_t	get_texture_color(mlx_texture_t *tex, t_cube *cube)
 	int	i;
 	int	rgba[4];
 
+	if (cube->tex_y >= (int)tex->height)
+		cube->tex_y = tex->height - 1;
 	i = 4 * (tex->width * cube->tex_y + cube->tex_x);
 	rgba[0] = tex->pixels[i];
 	rgba[1] = tex->pixels[i + 1];

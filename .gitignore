@@ -6,5 +6,6 @@ temp/
 test_maps/
 obj/
 cub3D
+cub3D_bonus
 valgrind*
 suppressions.supp

@@ -1,46 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   map_attributes.c                                   :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/12 21:20:11 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/20 16:15:20 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   map_attributes.c                                   :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/12 21:20:11 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/20 19:00:50 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d_bonus.h"
-
-/**
- * @brief validate texture and saves convert colors in double array;
- * @return error msg or NULL by success;
-*/
-static char	*save_texture(mlx_texture_t *text, int32_t tex[TEX_SIZE][TEX_SIZE])
-{
-	int	x;
-	int	y;
-	int	i;
-	int	rgba[4];
-
-	if (text->height < TEX_SIZE || text->width < TEX_SIZE)
-		return ("Error\nTexture is too small");
-	y = -1;
-	while (++y < TEX_SIZE)
-	{
-		x = -1;
-		while (++x < TEX_SIZE)
-		{
-			i = 4 * (text->width * y + x);
-			rgba[0] = text->pixels[i];
-			rgba[1] = text->pixels[i + 1];
-			rgba[2] = text->pixels[i + 2];
-			rgba[3] = text->pixels[i + 3];
-			tex[y][x] = get_color_parser(rgba[0], rgba[1], rgba[2], rgba[3]);
-		}
-	}
-	return (NULL);
-}
 
 /**
  * @brief get right path and load png in texture;
@@ -49,9 +19,7 @@ static char	*save_texture(mlx_texture_t *text, int32_t tex[TEX_SIZE][TEX_SIZE])
 */
 static char	*set_wall_texture(t_cube *cube, char *line, int type)
 {
-	char			*path;
-	mlx_texture_t	*texture;
-	char			*err_msg;
+	char	*path;
 
 	path = ft_strtrim(line, " \n");
 	if (path == NULL)
@@ -61,13 +29,11 @@ static char	*set_wall_texture(t_cube *cube, char *line, int type)
 		free(path);
 		return ("Error\nTexture file extension should be .png");
 	}
-	texture = mlx_load_png(path);
+	cube->textures[type] = mlx_load_png(path);
 	free(path);
-	if (texture == NULL)
+	if (cube->textures[type] == NULL)
 		return ("Error\nCan't load texture file");
-	err_msg = save_texture(texture, cube->textures[type]);
-	mlx_delete_texture(texture);
-	return (err_msg);
+	return (NULL);
 }
 
 /**
