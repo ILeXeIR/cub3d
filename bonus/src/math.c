@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/11 15:29:04 by mvan-ess      #+#    #+#                 */
-/*   Updated: 2024/06/20 18:57:12 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/20 20:44:54 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,12 +65,14 @@ static t_direction	find_wall(t_math *m)
 	return (SOUTH);
 }
 
-static double	get_wall_distance(t_cube *cube, t_math *m, t_direction side)
+static double	get_wall_distance(t_cube *cube, t_math *m, t_direction *side)
 {
 	double	wall_dist;
 	double	wall_x;
+	int		dir;
 
-	if (side > 1)
+	dir = *side;
+	if (*side > 1)
 	{
 		wall_dist = m->side_dist[X] - m->delta_dist[X];
 		wall_x = cube->pc->pos_y + wall_dist * m->ray_dir[Y];
@@ -80,10 +82,12 @@ static double	get_wall_distance(t_cube *cube, t_math *m, t_direction side)
 		wall_dist = m->side_dist[Y] - m->delta_dist[Y];
 		wall_x = cube->pc->pos_x + wall_dist * m->ray_dir[X];
 	}
+	if (cube->map[m->map[Y]][m->map[X]] == 'D')
+		*side = DOOR;
 	wall_x -= floor(wall_x);
-	cube->tex_x = (int)(wall_x * cube->textures[side]->width);
-	if ((side > 1 && m->ray_dir[X] < 0) || (side <= 1 && m->ray_dir[Y] > 0))
-		cube->tex_x = cube->textures[side]->width - cube->tex_x - 1;
+	cube->tex_x = (int)(wall_x * cube->textures[*side]->width);
+	if ((dir > 1 && m->ray_dir[X] < 0) || (dir <= 1 && m->ray_dir[Y] > 0))
+		cube->tex_x = cube->textures[*side]->width - cube->tex_x - 1;
 	return (wall_dist);
 }
 
@@ -106,5 +110,5 @@ double	raycasting(t_cube *cube, uint32_t x, t_direction *side)
 		if (cube->map[m.map[Y]][m.map[X]] != '0')
 			hit = 1;
 	}
-	return (get_wall_distance(cube, &m, *side));
+	return (get_wall_distance(cube, &m, side));
 }

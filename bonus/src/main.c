@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:45 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/20 18:59:44 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/20 20:26:03 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static void	free_cube_struct(t_cube *cube)
 		free(cube->map);
 	}
 	i = -1;
-	while (++i < 4)
+	while (++i < 6)
 	{
 		if (cube->textures[i] != NULL)
 			mlx_delete_texture(cube->textures[i]);

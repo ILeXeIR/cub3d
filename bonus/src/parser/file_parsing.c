@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   file_parsing.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/13 18:06:56 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/20 16:15:23 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   file_parsing.c                                     :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/13 18:06:56 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/20 20:32:03 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,19 @@ static char	*process_file_strings(int fd, t_cube *cube, t_list **map_strings)
 }
 
 /**
+ * @brief loads bonus textures: door, door_wall;
+ * @return string with error msg or NULL with success;
+*/
+char	*load_bonus_images(t_cube *cube)
+{
+	cube->textures[DOOR] = mlx_load_png("textures/door.png");
+	cube->textures[DOOR_WALL] = mlx_load_png("textures/door_wall.png");
+	if (cube->textures[DOOR] == NULL || cube->textures[DOOR_WALL] == NULL)
+		return ("Error\nCan't load door textures");
+	return (NULL);
+}
+
+/**
  * @brief opens and validates the giving map and attributes, 
  * exits program by error;
  * @param filepath to the map;
@@ -88,6 +101,8 @@ void	parse_map(t_cube *cube, char *filepath)
 	ft_lstclear(&map_strings, &free);
 	if (err_msg == NULL)
 		err_msg = validate_map(cube);
+	if (err_msg == NULL)
+		err_msg = load_bonus_images(cube);
 	if (err_msg != NULL)
 		clean_and_exit(cube, 1, err_msg);
 }
