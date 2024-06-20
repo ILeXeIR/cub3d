@@ -1,17 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   game.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/19 20:44:02 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   game.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/20 14:35:20 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+/**
+ * @brief hook to register key movement;
+*/
 void	handle_keys(void *param)
 {
 	t_cube	*cube;
@@ -33,6 +36,9 @@ void	handle_keys(void *param)
 		rotate_camera(cube, -SPEED);
 }
 
+/**
+ * @brief hook to register cursor movement;
+*/
 void	handle_cursor(double xpos, double ypos, void *param)
 {
 	t_cube	*cube;
@@ -50,6 +56,10 @@ void	handle_cursor(double xpos, double ypos, void *param)
 		rotate_camera(cube, -SPEED);
 }
 
+/**
+ * @brief checks which color, ceiling, floor or wall;
+ * @return int with color;
+*/
 int	get_color(t_cube *cube, uint32_t x_y[2], t_wall *wall, t_direction side)
 {
 	if ((int)x_y[Y] < wall->y_start)
@@ -59,6 +69,9 @@ int	get_color(t_cube *cube, uint32_t x_y[2], t_wall *wall, t_direction side)
 	return (cube->textures[side][cube->tex_y][cube->tex_x]);
 }
 
+/**
+ * @brief sets variables after wall calculation to determine right pixel/color;
+*/
 void	describe_wall(t_wall *wall, t_cube *cube)
 {
 	wall->height = (int)(cube->image->height / wall->distance);
@@ -68,6 +81,10 @@ void	describe_wall(t_wall *wall, t_cube *cube)
 	wall->tex_pos = -wall->y_start * wall->step;
 }
 
+/**
+ * @brief draws pixels on screen after calculation;
+ * @param param void pointer to t_cube cube information;
+*/
 void	draw_screen(void *param)
 {
 	t_cube		*cube;
@@ -95,6 +112,9 @@ void	draw_screen(void *param)
 	draw_minimap(cube);
 }
 
+/**
+ * @brief start xserver and hooks;
+*/
 void	run_game(t_cube *cube)
 {
 	cube->mlx = mlx_init(WIDTH, HEIGHT, "Cub3D", true);
