@@ -1,4 +1,5 @@
 NAME = cub3D
+NAME_BONUS = cub3D_bonus
 
 LIBFT = libft.a
 LIBFT_DIR = libft
@@ -14,14 +15,28 @@ LIBS	:= $(LIBFT_FULL) $(MLX_FULL) -ldl -lglfw -pthread -lm
 OBJ_DIR = obj
 SRC_DIRS = src src/parser
 
-vpath %.c $(SRC_DIRS)
-vpath %.h $(SRC_DIRS) $(LIBFT_DIR) $(MLX_DIR)
-
-SOURCES = main.c game.c math.c minimap.c keys.c \
+SOURCES = main.c game.c math.c keys.c \
 		  file_parsing.c map_attributes.c map_parsing.c parser_utils.c \
 		  player_init.c validators.c
 
 OBJECTS = $(addprefix $(OBJ_DIR)/, $(SOURCES:.c=.o))
+
+# bonus
+BONUS_OBJ_DIR = bonus/obj
+BONUS_DIRS = bonus bonus/src bonus/src/parser
+
+ifeq ($(MAKECMDGOALS), bonus)
+	vpath %.c $(BONUS_DIRS)
+	vpath %.h $(BONUS_DIRS) $(LIBFT_DIR) $(MLX_DIR)
+else
+	vpath %.c $(SRC_DIRS)
+	vpath %.h $(SRC_DIRS) $(LIBFT_DIR) $(MLX_DIR)
+endif
+
+BONUS_SOURCES = main.c game.c math.c minimap.c keys.c \
+		  		file_parsing.c map_attributes.c map_parsing.c parser_utils.c \
+		  		player_init.c validators.c validation_bonus.c
+BONUS_OBJECTS = $(addprefix $(BONUS_OBJ_DIR)/, $(BONUS_SOURCES:.c=.o))
 
 CFLAGS += -Wall -Wextra -Werror -Ofast -g3
 
@@ -40,16 +55,24 @@ $(MLX_FULL):
 $(NAME): $(OBJECTS) $(LIBFT_FULL) $(MLX_FULL)
 	cc $(CFLAGS) -o $(NAME) $(OBJECTS) $(LIBS) $(HEADERS)
 
-bonus: $(NAME)
+bonus: $(NAME_BONUS)
+
+$(BONUS_OBJ_DIR)/%.o: %.c
+	@mkdir -p $(BONUS_OBJ_DIR)
+	cc $(CFLAGS) -c $< -o $@ $(HEADERS)
+
+$(NAME_BONUS): $(BONUS_OBJECTS) $(LIBFT_FULL) $(MLX_FULL)
+	cc $(CFLAGS) -o $(NAME_BONUS) $(BONUS_OBJECTS) $(LIBS) $(HEADERS)
 
 clean:
 	rm -rf $(OBJ_DIR)
+	rm -rf $(BONUS_OBJ_DIR)
 	make clean -C $(LIBFT_DIR)
 
 fclean: clean
-	rm -f $(NAME)
-	make fclean -C $(LIBFT_DIR)
-	rm -rf $(MLX_DIR)/build
+	rm -f $(NAME) $(NAME_BONUS)
+	# make fclean -C $(LIBFT_DIR)
+	# rm -rf $(MLX_DIR)/build
 
 re: fclean all
 

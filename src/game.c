@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/20 15:46:07 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/20 16:26:17 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,6 @@ void	draw_screen(void *param)
 		}
 		x_y[X]++;
 	}
-	draw_minimap(cube);
 }
 
 /**

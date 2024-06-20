@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/12 21:16:35 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/20 15:48:20 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/20 16:14:24 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static t_bool	is_valid_row(char *row, int len)
 	i = 0;
 	while (i < len)
 	{
-		while (row[i] == ' ')
+		while (i < len && row[i] == ' ')
 			i++;
 		if (row[i] == '0')
 			return (FALSE);

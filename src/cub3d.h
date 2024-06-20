@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/20 15:46:41 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/20 16:16:29 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,9 +131,6 @@ char	*validate_map(t_cube *cube);
 void	draw_minimap(t_cube *cube);
 
 // keys
-// void	move_straight(t_cube *cube, double speed);
-// void	move_sideways(t_cube *cube, double speed);
-// void	rotate_camera(t_cube *cube, double rot);
 void	handle_cursor(double xpos, double ypos, void *param);
 void	handle_keys(void *param);
 

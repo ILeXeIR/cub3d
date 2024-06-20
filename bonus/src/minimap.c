@@ -6,11 +6,11 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 18:13:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/20 15:47:47 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/20 16:26:08 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "cub3d_bonus.h"
 
 /**
  * @return gives color nr depending on floor / wall
@@ -19,6 +19,8 @@ static int	color_map(char c)
 {
 	if (c == '1')
 		return (0x00000033);
+	else if (c == 'D')
+		return (0x00FF0022);	
 	return (0x006633FF);
 }
 
@@ -52,24 +54,19 @@ static void	draw_player(t_cube *cube, t_minimap mm)
 	int	line;
 	int	map_size;
 
-	mm.start_pc_x = mm.size / 2 - 2;
-	mm.start_pc_y = mm.size / 2 - 2;
+	mm.start_pc_x = mm.size / 2 - 4;
+	mm.start_pc_y = mm.size / 2 - 4;
 	line = 0;
 	draw_line(cube, mm, 0xFF0000FF, 8);
 	if (cube->map_height < cube->map_width)
 		map_size = cube->map_height;
 	else
 		map_size = cube->map_width;
-	while (line < 5)
-	{
-		mm.start_pc_y += (cube->pc->dir_y * mm.start_pc_y / map_size);
-		mm.start_pc_x += (cube->pc->dir_x * mm.start_pc_x / map_size);
-		if (mm.start_pc_y && mm.start_pc_x
-			&& mm.start_pc_y < (MM_PIXEL * cube->map_height)
-			&& mm.start_pc_x < (MM_PIXEL * cube->map_width))
-			draw_line(cube, mm, 0xFFFFFFFF, 3);
-		line++;
-	}
+	mm.start_pc_y += (cube->pc->dir_y * mm.start_pc_y / 20);
+	mm.start_pc_x += (cube->pc->dir_x * mm.start_pc_x / 20);
+	mm.start_pc_y += 2;
+	mm.start_pc_x += 2;
+	draw_line(cube, mm, 0xFFFFFFFF, 4);
 }
 
 /**
