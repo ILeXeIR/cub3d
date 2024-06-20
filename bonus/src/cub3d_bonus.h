@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/20 18:54:16 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/20 19:42:27 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,6 +133,7 @@ void	draw_minimap(t_cube *cube);
 void	handle_cursor(double xpos, double ypos, void *param);
 void	handle_keys(void *param);
 
-int		check_doors(t_cube *cube);
+int		check_corner(t_cube *cube, int x, int y);
+int		check_door(t_cube *cube, int x, int y);
 
 #endif

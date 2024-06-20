@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   validators.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/12 21:16:35 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/20 16:16:06 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   validators.c                                       :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/12 21:16:35 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/20 19:41:56 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,55 +51,27 @@ static t_bool	is_valid_row(char *row, int len)
 }
 
 /**
- * @brief checks if there is a '0' (floor) in a corner;
- * @return 1 if true, 0 if not;
-*/
-static int	check_corner(t_cube *cube, int x, int y)
-{
-	if (x < 0 || x >= cube->map_width)
-		return (0);
-	if (y < 0 || y >= cube->map_height)
-		return (0);
-	if (cube->map[y][x] == '0')
-		return (1);
-	return (0);
-}
-
-/**
  * @brief checks all corners of map if wall is complete;
  * @return error msg or NULL by success;
 */
-static char	*check_corners(t_cube *cube)
+static int	check_corners(t_cube *cube, int x, int y)
 {
-	int	x;
-	int	y;
 	int	flag;
 
 	flag = 0;
-	y = -1;
-	while (++y < cube->map_height)
-	{
-		x = -1;
-		while (++x < cube->map_width)
-		{
-			if (cube->map[y][x] != ' ')
-				continue ;
-			flag += check_corner(cube, x - 1, y - 1);
-			flag += check_corner(cube, x + 1, y - 1);
-			flag += check_corner(cube, x - 1, y + 1);
-			flag += check_corner(cube, x + 1, y + 1);
-			if (flag > 0)
-				return ("Error\nMap is invalid");
-		}
-	}
-	return (NULL);
+
+	flag += check_corner(cube, x - 1, y - 1);
+	flag += check_corner(cube, x + 1, y - 1);
+	flag += check_corner(cube, x - 1, y + 1);
+	flag += check_corner(cube, x + 1, y + 1);
+	return (flag);
 }
 
 /**
- * @brief validates the map;
+ * @brief validates the map lines and columns;
  * @return error msg or NULL by success;
 */
-char	*validate_map(t_cube *cube)
+char	*validate_map_rows(t_cube *cube)
 {
 	int		i;
 	char	*row;
@@ -121,7 +93,37 @@ char	*validate_map(t_cube *cube)
 		flag = is_valid_row(row, cube->map_height);
 	}
 	free(row);
-	if (flag == FALSE || check_doors(cube))
+	if (flag == FALSE)
 		return ("Error\nMap is invalid");
-	return (check_corners(cube));
+	return (NULL);
+}
+
+/**
+ * @brief validates the map;
+ * @return error msg or NULL by success;
+*/
+char	*validate_map(t_cube *cube)
+{
+	int		x;
+	int		y;
+	int		flag;
+	char	*err_msg;
+
+	err_msg = validate_map_rows(cube);
+	flag = 0;
+	y = -1;
+	while (++y < cube->map_height && err_msg == NULL)
+	{
+		x = -1;
+		while (++x < cube->map_width)
+		{
+			if (cube->map[y][x] == ' ')
+				flag = check_corners(cube, x, y);
+			else if (cube->map[y][x] == 'D')
+				flag = check_door(cube, x, y);
+			if (flag > 0)
+				return ("Error\nMap is invalid");
+		}
+	}
+	return (err_msg);
 }
