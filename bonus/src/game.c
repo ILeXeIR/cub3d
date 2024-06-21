@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/21 16:58:26 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/21 19:03:59 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,8 +88,7 @@ void	draw_screen(void *param)
 		x_y[X]++;
 	}
 	draw_minimap(cube);
-	if (cube->doors_timer > 0)
-		cube->doors_timer -= 1;
+	change_timers(cube);
 }
 
 /**

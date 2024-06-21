@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/21 17:51:26 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/21 19:40:17 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,15 @@ typedef struct s_player
 	double	plane_y;
 }	t_player;
 
+typedef struct s_door
+{
+	int				x;
+	int				y;
+	t_bool			is_open;
+	int				timer;
+	struct s_door	*next;
+}	t_door;
+
 typedef struct s_cube
 {
 	mlx_t			*mlx;
@@ -102,8 +111,7 @@ typedef struct s_cube
 	double			cursor_x;
 	int				tex_x;
 	int				tex_y;
-	t_bool			doors_open;
-	int				doors_timer;
+	t_door			*doors;
 }	t_cube;
 
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);
@@ -140,8 +148,16 @@ void	handle_keys(void *param);
 int		check_corner(t_cube *cube, int x, int y);
 int		check_door(t_cube *cube, int x, int y);
 
+// doors
+char	*init_door(t_cube *cube, int x, int y);
+t_door	*get_door(t_cube *cube, int x, int y);
+void	change_timers(t_cube *cube);
+t_door	*get_players_door(t_cube *cube, int x, int y);
+
 void	open_close_door(t_cube *cube);
 void	check_door_texture(t_cube *cube, t_math *m, t_direction *side);
+
 t_bool	can_go(t_cube *cube, int y, int x);
+int		is_wall(t_cube *cube, int y, int x);
 
 #endif

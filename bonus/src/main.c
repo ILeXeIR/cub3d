@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:45 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/20 20:26:03 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/21 18:50:24 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,15 @@
 */
 static void	free_cube_struct(t_cube *cube)
 {
-	int	i;
+	int		i;
+	t_door	*door;
 
+	while (cube->doors != NULL)
+	{
+		door = cube->doors;
+		cube->doors = door->next;
+		free(door);
+	}
 	if (cube->map != NULL)
 	{
 		i = 0;

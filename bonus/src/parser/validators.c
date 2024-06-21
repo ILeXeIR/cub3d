@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/12 21:16:35 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/20 19:41:56 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/21 18:46:32 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ static t_bool	is_valid_row(char *row, int len)
  * @brief checks all corners of map if wall is complete;
  * @return error msg or NULL by success;
 */
-static int	check_corners(t_cube *cube, int x, int y)
+static char	*check_corners(t_cube *cube, int x, int y)
 {
 	int	flag;
 
@@ -64,7 +64,9 @@ static int	check_corners(t_cube *cube, int x, int y)
 	flag += check_corner(cube, x + 1, y - 1);
 	flag += check_corner(cube, x - 1, y + 1);
 	flag += check_corner(cube, x + 1, y + 1);
-	return (flag);
+	if (flag > 0)
+		return ("Error\nMap is invalid: check_corners");
+	return (NULL);
 }
 
 /**
@@ -85,7 +87,7 @@ char	*validate_map_rows(t_cube *cube)
 		return ("Error\nMap is invalid");
 	row = (char *)malloc(cube->map_height + 1);
 	if (row == NULL)
-		return ("Error\nMalloc error in validate_map");
+		return ("Error\nMalloc error in validate_map_rows");
 	i = 0;
 	while (i < cube->map_width && flag == TRUE)
 	{
@@ -106,23 +108,19 @@ char	*validate_map(t_cube *cube)
 {
 	int		x;
 	int		y;
-	int		flag;
 	char	*err_msg;
 
 	err_msg = validate_map_rows(cube);
-	flag = 0;
 	y = -1;
 	while (++y < cube->map_height && err_msg == NULL)
 	{
 		x = -1;
-		while (++x < cube->map_width)
+		while (++x < cube->map_width && err_msg == NULL)
 		{
 			if (cube->map[y][x] == ' ')
-				flag = check_corners(cube, x, y);
+				err_msg = check_corners(cube, x, y);
 			else if (cube->map[y][x] == 'D')
-				flag = check_door(cube, x, y);
-			if (flag > 0)
-				return ("Error\nMap is invalid");
+				err_msg = init_door(cube, x, y);
 		}
 	}
 	return (err_msg);

@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/21 17:10:33 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/21 17:55:57 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/21 19:09:59 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,32 @@
 
 t_bool	can_go(t_cube *cube, int y, int x)
 {
+	t_door	*door;
+
 	if (cube->map[y][x] == '0')
 		return (TRUE);
-	if (cube->map[y][x] == 'D' && cube->doors_open == TRUE)
-		return (TRUE);
+	if (cube->map[y][x] == 'D')
+	{
+		door = get_door(cube, x, y);
+		if (door->is_open == TRUE)
+			return (TRUE);
+	}
 	return (FALSE);
+}
+
+int	is_wall(t_cube *cube, int y, int x)
+{
+	t_door	*door;
+
+	if (cube->map[y][x] == '1')
+		return (1);
+	if (cube->map[y][x] == 'D')
+	{
+		door = get_door(cube, x, y);
+		if (door->is_open == FALSE)
+			return (1);
+	}
+	return (0);
 }
 
 void	check_door_texture(t_cube *cube, t_math *m, t_direction *side)
