@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/21 17:14:30 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/21 17:51:26 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,6 +141,7 @@ int		check_corner(t_cube *cube, int x, int y);
 int		check_door(t_cube *cube, int x, int y);
 
 void	open_close_door(t_cube *cube);
+void	check_door_texture(t_cube *cube, t_math *m, t_direction *side);
 t_bool	can_go(t_cube *cube, int y, int x);
 
 #endif
