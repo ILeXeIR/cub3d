@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   cub3d_bonus.h                                      :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/20 19:42:27 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   cub3d_bonus.h                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/21 14:31:11 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,22 @@ typedef enum e_directions
 	WEST = 2,
 	EAST = 3
 }	t_direction;
+
+typedef struct s_animation
+{
+	int				frame_nr;
+	int				distance;
+	int				height;
+	int				x_pos;
+	int				y_pos;
+}	t_animation;
+
+typedef struct s_png
+{
+	int				fire_amount;
+	t_animation		*fire;
+	mlx_texture_t	*fire_png[3];
+}	t_png;
 
 typedef struct s_minimap
 {
@@ -100,6 +116,9 @@ typedef struct s_cube
 	double			cursor_x;
 	int				tex_x;
 	int				tex_y;
+	t_png			png;
+	int				frames;
+	int				frame_nr;
 }	t_cube;
 
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);
@@ -135,5 +154,9 @@ void	handle_keys(void *param);
 
 int		check_corner(t_cube *cube, int x, int y);
 int		check_door(t_cube *cube, int x, int y);
+
+int		make_sprites(t_cube *cube);
+void	draw_animation(t_cube *cube);
+double	raycasting_animation(t_cube *cube, uint32_t x, t_direction *side);
 
 #endif

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   game.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/20 19:08:49 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   game.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/21 14:29:38 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,11 @@ void	draw_screen(void *param)
 		}
 		x_y[X]++;
 	}
+	cube->frames++;
+	if (cube->frames == 10)
+		cube->frames = 0;
 	draw_minimap(cube);
+	draw_animation(cube);
 }
 
 /**
@@ -95,6 +99,8 @@ void	draw_screen(void *param)
 */
 void	run_game(t_cube *cube)
 {
+	cube->frames = 0;
+	cube->frame_nr = 0;
 	cube->mlx = mlx_init(WIDTH, HEIGHT, "Cub3D", true);
 	if (cube->mlx == NULL)
 		clean_and_exit(cube, 1, "Error\nmlx_init");

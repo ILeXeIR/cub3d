@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   main.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 16:31:45 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/20 18:59:44 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 16:31:45 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/21 14:21:53 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,8 @@ int	main(int argc, char *argv[])
 		clean_and_exit(&cube, 1, "Error\nOne argument 'filepath' required");
 	cube.pc = &pc;
 	parse_map(&cube, argv[1]);
+	if (make_sprites(&cube))
+		clean_and_exit(&cube, 1, "Error\nSprite error");
 	run_game(&cube);
 	clean_and_exit(&cube, 0, NULL);
 	return (0);
