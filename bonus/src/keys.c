@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   keys.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/12 08:00:27 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/20 16:25:59 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   keys.c                                             :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/12 08:00:27 by mvan-ess      #+#    #+#                 */
+/*   Updated: 2024/06/21 17:14:07 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@ static void	move_straight(t_cube *cube, double speed)
 	pc = cube->pc;
 	x_new = (int)(pc->pos_x + 8 * pc->dir_x * speed);
 	y_new = (int)(pc->pos_y + 8 * pc->dir_y * speed);
-	if (cube->map[(int)pc->pos_y][x_new] == '0')
+	if (can_go(cube, (int)pc->pos_y, x_new) == TRUE)
 		pc->pos_x += (pc->dir_x * speed);
-	if (cube->map[y_new][(int)pc->pos_x] == '0')
+	if (can_go(cube, y_new, (int)pc->pos_x) == TRUE)
 		pc->pos_y += (pc->dir_y * speed);
 }
 
@@ -44,9 +44,9 @@ static void	move_sideways(t_cube *cube, double speed)
 	pc = cube->pc;
 	x_new = (int)(pc->pos_x + 12 * pc->plane_x * speed);
 	y_new = (int)(pc->pos_y + 12 * pc->plane_y * speed);
-	if (cube->map[(int)pc->pos_y][x_new] == '0')
+	if (can_go(cube, (int)pc->pos_y, x_new) == TRUE)
 		pc->pos_x += (pc->plane_x * speed);
-	if (cube->map[y_new][(int)pc->pos_x] == '0')
+	if (can_go(cube, y_new, (int)pc->pos_x) == TRUE)
 		pc->pos_y += (pc->plane_y * speed);
 }
 
@@ -91,6 +91,8 @@ void	handle_keys(void *param)
 		rotate_camera(cube, SPEED);
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_LEFT))
 		rotate_camera(cube, -SPEED);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_SPACE))
+		open_close_door(cube);
 }
 
 /**

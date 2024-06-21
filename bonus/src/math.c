@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/11 15:29:04 by mvan-ess      #+#    #+#                 */
-/*   Updated: 2024/06/20 20:44:54 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/21 17:15:56 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,10 @@ double	raycasting(t_cube *cube, uint32_t x, t_direction *side)
 	while (hit == 0)
 	{
 		*side = find_wall(&m);
-		if (cube->map[m.map[Y]][m.map[X]] != '0')
+		if (cube->map[m.map[Y]][m.map[X]] == '1')
+			hit = 1;
+		else if (cube->map[m.map[Y]][m.map[X]] == 'D' \
+				&& cube->doors_open == FALSE)
 			hit = 1;
 	}
 	return (get_wall_distance(cube, &m, side));

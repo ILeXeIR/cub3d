@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/20 20:31:16 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/21 17:14:30 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,6 +102,8 @@ typedef struct s_cube
 	double			cursor_x;
 	int				tex_x;
 	int				tex_y;
+	t_bool			doors_open;
+	int				doors_timer;
 }	t_cube;
 
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);
@@ -137,5 +139,8 @@ void	handle_keys(void *param);
 
 int		check_corner(t_cube *cube, int x, int y);
 int		check_door(t_cube *cube, int x, int y);
+
+void	open_close_door(t_cube *cube);
+t_bool	can_go(t_cube *cube, int y, int x);
 
 #endif
