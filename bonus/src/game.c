@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   game.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/21 19:03:59 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   game.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/23 17:11:11 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,33 +63,43 @@ void	describe_wall(t_wall *wall, t_cube *cube, t_direction side)
  * @brief draws pixels on screen after calculation;
  * @param param void pointer to t_cube cube information;
 */
-void	draw_screen(void *param)
+void	draw_screen(t_cube *cube, t_wall *wall)
 {
-	t_cube		*cube;
 	uint32_t	x_y[2];
 	t_direction	side;
-	t_wall		wall;
-
-	cube = param;
+	
 	x_y[X] = 0;
 	while (x_y[X] < cube->image->width)
 	{
-		wall.distance = raycasting(cube, x_y[X], &side);
-		describe_wall(&wall, cube, side);
+		wall->distance = raycasting(cube, x_y[X], &side);
+		wall->wall_buf[x_y[X]] = wall->distance;
+		describe_wall(wall, cube, side);
 		x_y[Y] = 0;
 		while (x_y[Y] < cube->image->height)
 		{
-			cube->tex_y = (int)wall.tex_pos;
-			wall.tex_pos += wall.step;
+			cube->tex_y = (int)wall->tex_pos;
+			wall->tex_pos += wall->step;
 			mlx_put_pixel(cube->image, x_y[X], x_y[Y],
-				get_color(cube, x_y, &wall, side));
+				get_color(cube, x_y, wall, side));
 			x_y[Y]++;
 		}
 		x_y[X]++;
 	}
-	draw_minimap(cube);
-	change_timers(cube);
 }
+
+void	draw(void *param)
+{
+	t_cube		*cube;
+	t_wall		wall;
+
+	cube = param;
+	draw_screen(cube, &wall);
+	draw_minimap(cube);
+	order_sprites(cube, cube->pc->pos_x, cube->pc->pos_y);
+	sort_sprites(cube);
+	draw_sprites(cube, wall);
+	change_timers(cube);
+}	
 
 /**
  * @brief start xserver and hooks;
@@ -106,7 +116,7 @@ void	run_game(t_cube *cube)
 		clean_and_exit(cube, 2, "Error\nmlx_image_to_window");
 	mlx_loop_hook(cube->mlx, &handle_keys, cube);
 	mlx_cursor_hook(cube->mlx, &handle_cursor, cube);
-	mlx_loop_hook(cube->mlx, &draw_screen, cube);
+	mlx_loop_hook(cube->mlx, &draw, cube);
 	mlx_loop(cube->mlx);
 	mlx_terminate(cube->mlx);
 }

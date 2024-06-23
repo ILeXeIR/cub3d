@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   cub3d_bonus.h                                      :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/21 19:40:17 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   cub3d_bonus.h                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/23 17:19:47 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,7 @@ typedef struct s_wall
 	int		height;
 	int		y_start;
 	int		y_stop;
+	double	wall_buf[WIDTH]; // save wall dist
 }	t_wall;
 
 typedef struct s_player
@@ -97,6 +98,37 @@ typedef struct s_door
 	struct s_door	*next;
 }	t_door;
 
+typedef struct s_anime
+{
+	int				x;
+	int				y;
+	int				dist;
+	mlx_image_t		*png;
+	struct s_anime	*next;	
+}	t_anime;
+
+typedef	struct s_sp
+{
+	double		sprite[2];
+	double		transform[2];
+	double		inv_det;
+	int			sprite_screen[2];
+	int			sprite_height;
+	int			sprite_width;
+	int			draw_start[2];
+	int			draw_stop[2];
+	int			tex_x;
+	int			tex_y;
+	int			d;
+	uint32_t	color;
+}	t_sp;
+
+typedef struct s_sprite
+{
+	t_anime	*anime;
+	int		amount;
+}	t_sprite;
+
 typedef struct s_cube
 {
 	mlx_t			*mlx;
@@ -112,6 +144,7 @@ typedef struct s_cube
 	int				tex_x;
 	int				tex_y;
 	t_door			*doors;
+	t_sprite		sprite;
 }	t_cube;
 
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);
@@ -159,5 +192,10 @@ void	check_door_texture(t_cube *cube, t_math *m, t_direction *side);
 
 t_bool	can_go(t_cube *cube, int y, int x);
 int		is_wall(t_cube *cube, int y, int x);
+
+//sprite
+void	draw_sprites(t_cube *cube, t_wall wall);
+void	sort_sprites(t_cube *cube);
+void	order_sprites(t_cube *cube, int x, int y);
 
 #endif

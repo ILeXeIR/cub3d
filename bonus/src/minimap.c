@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   minimap.c                                          :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/11 18:13:41 by mvan-ess      #+#    #+#                 */
-/*   Updated: 2024/06/20 20:04:13 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   minimap.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/11 18:13:41 by mvan-ess          #+#    #+#             */
+/*   Updated: 2024/06/23 17:15:23 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,17 +51,9 @@ static void	draw_line(t_cube *cube, t_minimap mm, int color, int weight)
 */
 static void	draw_player(t_cube *cube, t_minimap mm)
 {
-	int	line;
-	int	map_size;
-
 	mm.start_pc_x = mm.size / 2 - 4;
 	mm.start_pc_y = mm.size / 2 - 4;
-	line = 0;
 	draw_line(cube, mm, 0xFF0000FF, 8);
-	if (cube->map_height < cube->map_width)
-		map_size = cube->map_height;
-	else
-		map_size = cube->map_width;
 	mm.start_pc_y += (cube->pc->dir_y * mm.start_pc_y / 20);
 	mm.start_pc_x += (cube->pc->dir_x * mm.start_pc_x / 20);
 	mm.start_pc_y += 2;
