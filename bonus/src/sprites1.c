@@ -97,7 +97,7 @@ int	get_fire(t_cube *cube)
 	return (0);
 }
 
-t_anime	*new_anime(int x, int y, mlx_texture_t **png)
+t_anime	*new_anime(int x, int y, mlx_texture_t **png, int frames)
 {
 	t_anime	*new;
 
@@ -107,6 +107,7 @@ t_anime	*new_anime(int x, int y, mlx_texture_t **png)
 	new->x = x;
 	new->y = y;
 	new->png = png;
+	new->frames = frames;
 	new->next = NULL;
 	return (new);
 }
@@ -117,7 +118,7 @@ int	get_sprite(t_cube *cube)
 		return (delete_sprites(cube));
 	// cube->sprite.amount = cube->map_height * cube->map_width / 30;
 	cube->sprite.amount = 1;
-	cube->sprite.anime = new_anime(2, 2, cube->sprite.fire);
+	cube->sprite.anime = new_anime(2, 2, cube->sprite.fire, 6);
 	if (!cube->sprite.anime)
 		return (1);
 	return (0);

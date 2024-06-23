@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/23 18:39:58 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/23 19:22:54 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ typedef struct s_anime
 	int				y;
 	int				dist;
 	mlx_texture_t	**png;
-	int				frame;
+	int				frames;
 	struct s_anime	*next;
 }	t_anime;
 

@@ -25,7 +25,7 @@ int	get_calculation(t_cube *cube, t_sp *sp, int x, int y)
 		sp->draw_start[X] = 0;
 	sp->draw_stop[X] = sp->sprite_width / 2 + sp->sprite_screen[X];
 	if (sp->draw_stop[X] >= WIDTH)
-		sp->draw_stop[Y] = WIDTH - 1;
+		sp->draw_stop[X] = WIDTH - 1;
 	// printf("calculation: %d %d\n", sp->draw_start[X], sp->draw_start[Y]);
 	return (sp->draw_start[X]);
 }
@@ -35,11 +35,11 @@ void	draw_sprite(t_cube *cube, t_sp sp, t_anime *current, int x_y[2])
 	int	frame;
 	
 	frame = cube->frame;
-	sp.d = (x_y[X]) * 256 - HEIGHT * 128 + sp.sprite_height * 128;
+	sp.d = (x_y[Y]) * 256 - HEIGHT * 128 + sp.sprite_height * 128;
 	sp.tex_y = ((sp.d * current->png[frame]->height) / sp.sprite_height) / 256;
 	sp.color = get_texture_color(current->png[frame], sp.tex_y, sp.tex_x);
-	if ((sp.color & 0x00FFFFFF) != 0)
-		mlx_put_pixel(cube->image, x_y[Y], x_y[X], sp.color);
+	if ((int)sp.color != -1 && (sp.color & 0x00FFFFFF) != 0)
+		mlx_put_pixel(cube->image, x_y[X], x_y[Y], sp.color);
 }
 
 void	draw_sprites(t_cube *cube, t_wall wall)
@@ -51,20 +51,21 @@ void	draw_sprites(t_cube *cube, t_wall wall)
 	current = cube->sprite.anime;
 	while (current)
 	{
-		x_y[Y] = get_calculation(cube, &sp, current->x, current->y);
-		while (x_y[Y] < sp.draw_stop[X])
+		cube->frame = cube->frames / 10 % current->frames;
+		x_y[X] = get_calculation(cube, &sp, current->x, current->y);
+		while (x_y[X] < sp.draw_stop[X])
 		{
-			sp.tex_x = (int)(256 * (x_y[Y] - (-(sp.sprite_width)
-				/ 2 + sp.sprite_screen[X])) * current->png[cube->frame]->width) / 256;
-			if (sp.transform[Y] > 0 && x_y[Y] > 0 && x_y[Y] < WIDTH
-				&& sp.transform[Y] < wall.wall_buf[x_y[Y]])
+			sp.tex_x = (int)(256 * (x_y[X] - (-(sp.sprite_width)
+				/ 2 + sp.sprite_screen[X])) * current->png[cube->frame]->width) / sp.sprite_width / 256;
+			if (sp.transform[Y] > 0 && x_y[X] > 0 && x_y[X] < WIDTH
+				&& sp.transform[Y] < wall.wall_buf[x_y[X]])
 			{
 				
-				x_y[X] = sp.draw_start[Y] - 1;
-				while (++x_y[X] < sp.draw_stop[Y])
+				x_y[Y] = sp.draw_start[Y] - 1;
+				while (++x_y[Y] < sp.draw_stop[Y])
 					draw_sprite(cube, sp, current, x_y);
 			}
-			x_y[Y]++;
+			x_y[X]++;
 		}
 		current = current->next;
 	}

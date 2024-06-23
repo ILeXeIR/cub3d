@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/23 18:41:08 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/23 19:23:54 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ int32_t	get_texture_color(mlx_texture_t *tex, int tex_y, int tex_x)
 	rgba[1] = tex->pixels[i + 1];
 	rgba[2] = tex->pixels[i + 2];
 	rgba[3] = tex->pixels[i + 3];
+	if (rgba[3] == 0)
+		return (-1);
 	return (get_color_parser(rgba[0], rgba[1], rgba[2], rgba[3]));
 }
 
@@ -93,7 +95,6 @@ void	draw(void *param)
 	t_wall		wall;
 
 	cube = param;
-	cube->frame = cube->frames / 200 % 6;
 	draw_screen(cube, &wall);
 	draw_minimap(cube);
 	order_sprites(cube, cube->pc->pos_x, cube->pc->pos_y);
