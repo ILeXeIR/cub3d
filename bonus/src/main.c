@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   main.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 16:31:45 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/21 18:50:24 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 16:31:45 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/23 18:30:09 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,7 @@ void	clean_and_exit(t_cube *cube, int code, char *err_msg)
 	free_cube_struct(cube);
 	if (code >= 2)
 	{
+		delete_sprites(cube);
 		mlx_close_window(cube->mlx);
 		mlx_terminate(cube->mlx);
 	}
@@ -70,6 +71,8 @@ int	main(int argc, char *argv[])
 		clean_and_exit(&cube, 1, "Error\nOne argument 'filepath' required");
 	cube.pc = &pc;
 	parse_map(&cube, argv[1]);
+	if (get_sprite(&cube))
+		clean_and_exit(&cube, 2, "Error\nTexture fault");
 	run_game(&cube);
 	clean_and_exit(&cube, 0, NULL);
 	return (0);

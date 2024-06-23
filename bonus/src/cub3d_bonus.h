@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/23 17:19:47 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/23 18:39:58 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@
 # include "libft.h"
 # include "MLX42.h"
 
-# define WIDTH 2400
-# define HEIGHT 1600
+# define WIDTH 2400 / 2
+# define HEIGHT 1600 / 2
 # define SPEED 0.05
 # define X 1
 # define Y 0
@@ -103,8 +103,9 @@ typedef struct s_anime
 	int				x;
 	int				y;
 	int				dist;
-	mlx_image_t		*png;
-	struct s_anime	*next;	
+	mlx_texture_t	**png;
+	int				frame;
+	struct s_anime	*next;
 }	t_anime;
 
 typedef	struct s_sp
@@ -125,8 +126,9 @@ typedef	struct s_sp
 
 typedef struct s_sprite
 {
-	t_anime	*anime;
-	int		amount;
+	t_anime			*anime;
+	mlx_texture_t	*fire[6];
+	int				amount;
 }	t_sprite;
 
 typedef struct s_cube
@@ -143,14 +145,18 @@ typedef struct s_cube
 	double			cursor_x;
 	int				tex_x;
 	int				tex_y;
+	int				frames;
+	int				frame;
 	t_door			*doors;
 	t_sprite		sprite;
 }	t_cube;
 
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);
+int		delete_sprites(t_cube *cube);
 
 void	run_game(t_cube *cube);
 double	raycasting(t_cube *cube, uint32_t x, t_direction *side);
+int32_t	get_texture_color(mlx_texture_t *tex, int tex_y, int tex_x);
 
 // parser
 void	parse_map(t_cube *cube, char *filepath);
@@ -198,4 +204,5 @@ void	draw_sprites(t_cube *cube, t_wall wall);
 void	sort_sprites(t_cube *cube);
 void	order_sprites(t_cube *cube, int x, int y);
 
+int	get_sprite(t_cube *cube);
 #endif
