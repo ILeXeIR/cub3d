@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 10:16:34 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/24 16:08:36 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/24 16:27:57 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,9 +116,8 @@ int	get_amount(t_cube *cube)
 {
 	int	y;
 	int	x;
+
 	y = 0;
-	cube->sprite.amount_g = 0;
-	cube->sprite.amount_f = 0;
 	while (y < cube->map_height - 1)
 	{
 		x = 0;
@@ -134,6 +133,8 @@ int	get_amount(t_cube *cube)
 				get_anime(cube, x, y, 1);
 				cube->sprite.amount_g++;
 			}
+			if (cube->map[y][x] == 'G' || cube->map[y][x] == 'F')
+				cube->map[y][x] = '0';
 			x++;
 		}
 		y++;

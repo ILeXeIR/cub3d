@@ -6,13 +6,13 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 11:23:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/24 15:18:38 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/24 16:23:50 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d_bonus.h"
 
-int	get_calculation(t_cube *cube, t_sp *sp, int x, int y)
+int	get_calculation(t_cube *cube, t_sp *sp, double x, double y)
 {
 	sp->sprite[X] = x - cube->pc->pos_x;
 	sp->sprite[Y] = y - cube->pc->pos_y;

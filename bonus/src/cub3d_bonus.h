@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/24 15:43:50 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/24 16:15:11 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@
 # include <fcntl.h>
 # include <limits.h>
 # include <math.h>
-# include <time.h>
 # include "libft.h"
 # include "MLX42.h"
 
