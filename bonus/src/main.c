@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:45 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/24 12:38:40 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/24 16:09:41 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ void	cube_bzero(t_cube *cube)
 	cube->frames = 0;
 	cube->doors = NULL;
 	cube->sprite.anime = NULL;
-	cube->sprite.amount = 0;
+	srand(time(NULL));
 }
 
 int	main(int argc, char *argv[])

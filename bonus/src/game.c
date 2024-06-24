@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/24 12:41:20 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/24 15:35:15 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ void	draw(void *param)
 	sort_sprites(cube);
 	draw_sprites(cube, wall);
 	draw_minimap(cube);
-	//change_timers(cube);
+	change_timers(cube);
 	cube->frames++;
 	if (cube->frames == INT_MAX)
 		cube->frames = 0;

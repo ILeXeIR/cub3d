@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/24 12:40:12 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/24 15:43:50 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include <fcntl.h>
 # include <limits.h>
 # include <math.h>
+# include <time.h>
 # include "libft.h"
 # include "MLX42.h"
 
@@ -100,11 +101,12 @@ typedef struct s_door
 
 typedef struct s_anime
 {
-	int				x;
-	int				y;
+	double			x;
+	double			y;
 	int				dist;
 	mlx_texture_t	**png;
 	int				frames;
+	int				sort;
 	struct s_anime	*next;
 }	t_anime;
 
@@ -129,7 +131,8 @@ typedef struct s_sprite
 	t_anime			*anime;
 	mlx_texture_t	*fire[6];
 	mlx_texture_t	*ghost[6];
-	int				amount;
+	int				amount_f;
+	int				amount_g;
 }	t_sprite;
 
 typedef struct s_cube

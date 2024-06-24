@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 19:34:46 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/20 16:15:15 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/24 15:43:08 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ static t_bool	is_map_string(char *line, int *width)
 	i = 0;
 	while (line[i] != '\0')
 	{
-		if (ft_strchr("01NSWED \n", line[i]) == NULL)
+		if (ft_strchr("01NSWEDFG \n", line[i]) == NULL)
 			return (FALSE);
 		if (i >= *width && line[i] != ' ' && line[i] != '\n')
 			*width = i + 1;

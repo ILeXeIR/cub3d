@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 10:16:34 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/24 12:47:55 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/24 16:08:36 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,59 +70,87 @@ int	get_ghost(t_cube *cube)
 	return (0);
 }
 
-t_anime	*new_anime(int x, int y, mlx_texture_t **png, int frames)
+t_anime	*new_anime(mlx_texture_t **png, int x, int y, int sort)
 {
 	t_anime	*new;
 
 	new = malloc(sizeof(t_anime));
 	if (!new)
 		return (NULL);
-	new->x = x;
-	new->y = y;
+	new->x = x + 0.5;
+	new->y = y + 0.5;
 	new->png = png;
-	new->frames = frames;
+	new->frames = 6;
+	new->sort = sort;
 	new->next = NULL;
 	return (new);
 }
 
-int	get_anime(t_cube *cube)
+int	get_anime(t_cube *cube, int x, int y, int sort)
 {
 	t_anime	*current;
-	int		amount;
 
-	cube->sprite.anime = new_anime(1, 1, cube->sprite.fire, 6);
-	if (!cube->sprite.anime)
-		return (1);
-	amount = 1;
-	current = cube->sprite.anime;
-	while (amount < cube->sprite.amount)
+	if (cube->sprite.anime == NULL)
 	{
-		if (amount % 2 == 0)
-			current->next = new_anime(1, 1, cube->sprite.fire, 6);
+		if (sort == 0)
+		cube->sprite.anime = new_anime(cube->sprite.fire, x, y, 1);
 		else
-			current->next = new_anime(1, 1, cube->sprite.ghost, 6);
-		if (!cube->sprite.anime->next)
-		{
-			delete_anime(cube);
-			return (delete_sprites(cube));
-		}
+			cube->sprite.anime = new_anime(cube->sprite.ghost, x, y, 2);
+		if (!cube->sprite.anime)
+			return (1);
+		return (0);
+	}
+	current = cube->sprite.anime;
+	while (current->next != NULL)
 		current = current->next;
-		amount++;
+	if (sort == 0)
+		current->next = new_anime(cube->sprite.fire, x, y, 1);
+	else
+		current->next = new_anime(cube->sprite.ghost, x, y, 2);
+	if (!current->next)
+			return (1);
+	return (0);
+}
+
+int	get_amount(t_cube *cube)
+{
+	int	y;
+	int	x;
+	y = 0;
+	cube->sprite.amount_g = 0;
+	cube->sprite.amount_f = 0;
+	while (y < cube->map_height - 1)
+	{
+		x = 0;
+		while (x < cube->map_width - 1)
+		{
+			if (cube->map[y][x] == 'F')
+			{
+				cube->sprite.amount_f++;
+				get_anime(cube, x, y, 0);
+			}
+			if (cube->map[y][x] == 'G')
+			{
+				get_anime(cube, x, y, 1);
+				cube->sprite.amount_g++;
+			}
+			x++;
+		}
+		y++;
 	}
 	return (0);
 }
 
 int	get_sprite(t_cube *cube)
 {
-	cube->sprite.amount = count_posibilities(cube) / 3;
-	if (cube->sprite.amount == 0)
+	get_amount(cube);
+	if (cube->sprite.amount_g == 0 && cube->sprite.amount_f == 0)
 		return (0);
 	if (get_fire(cube))
 		return (delete_sprites(cube));
 	if (get_ghost(cube))
 		return (delete_sprites(cube));
-	if (get_anime(cube))
+	if (get_amount(cube))
 		return (1);
-	position_anime(cube);
 	return (0);
 }
