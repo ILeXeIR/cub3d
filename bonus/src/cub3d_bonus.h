@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   cub3d_bonus.h                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/24 16:15:11 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   cub3d_bonus.h                                      :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/24 17:48:38 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -204,7 +204,7 @@ void	open_close_door(t_cube *cube);
 void	check_door_texture(t_cube *cube, t_math *m, t_direction *side);
 
 t_bool	can_go(t_cube *cube, int y, int x);
-int		is_wall(t_cube *cube, int y, int x);
+int		is_wall(t_cube *cube, t_math *m, t_direction side);
 
 //sprites
 void	draw_sprites(t_cube *cube, t_wall wall);

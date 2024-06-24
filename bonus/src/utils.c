@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/21 17:10:33 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/24 12:06:28 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   utils.c                                            :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/21 17:10:33 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/24 17:55:50 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,17 +27,27 @@ t_bool	can_go(t_cube *cube, int y, int x)
 	return (FALSE);
 }
 
-int	is_wall(t_cube *cube, int y, int x)
+int	is_wall(t_cube *cube, t_math *m, t_direction side)
 {
 	t_door	*door;
 
-	if (cube->map[y][x] == '1')
+	if (cube->map[m->map[Y]][m->map[X]] == '1')
 		return (1);
-	if (cube->map[y][x] == 'D')
+	if (cube->map[m->map[Y]][m->map[X]] == 'D')
 	{
-		door = get_door(cube, x, y);
-		if (door->is_open == FALSE)
+		door = get_door(cube, m->map[X], m->map[Y]);
+		if (door->is_open == TRUE)
+			return (0);
+		if (side > 1 && m->side_dist[X] - 0.5 * m->delta_dist[X] < m->side_dist[Y])
+		{
+			m->side_dist[X] += 0.5 * m->delta_dist[X];
 			return (1);
+		}
+		if (side <= 1 && m->side_dist[Y] - 0.5 * m->delta_dist[Y] < m->side_dist[X])
+		{
+			m->side_dist[Y] += 0.5 * m->delta_dist[Y];
+			return (1);
+		}
 	}
 	return (0);
 }
