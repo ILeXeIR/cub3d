@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 11:20:02 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/24 12:59:57 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/24 14:18:30 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,13 @@ int	check_empty_space(t_cube *cube, int x, int y)
 		return (0);
 	if (cube->map[y][x] != '0')
 		return (0);
-	if (cube->map[y - 1][x] != '0')
+	if (cube->map[y - 1][x] != '0' || cube->map[y + 1][x] != '0')
 		return (0);
-	if (cube->map[y + 1][x] != '0')
+	if (cube->map[y][x - 1] != '0' || cube->map[y][x + 1] != '0')
 		return (0);
-	if (cube->map[y][x - 1] != '0')
+	if (cube->map[y - 1][x - 1] != '0' || cube->map[y + 1][x + 1] != '0')
 		return (0);
-	if (cube->map[y][x + 1] != '0')
+	if (cube->map[y + 1][x - 1] != '0' || cube->map[y - 1][x + 1] != '0')
 		return (0);
 	return (1);
 }
@@ -83,7 +83,6 @@ void	position_anime(t_cube *cube)
 		current->y = y;
 		sprite++;
 		current = current->next;
-
 	}
 }
 
