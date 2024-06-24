@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/21 18:31:54 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/21 19:40:50 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/24 19:58:44 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,8 @@ void	change_timers(t_cube *cube)
 {
 	t_door	*door;
 
+	if (cube->key_timer > 0)
+		cube->key_timer -= 1;
 	door = cube->doors;
 	while (door != NULL)
 	{

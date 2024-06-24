@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/11 15:29:04 by mvan-ess      #+#    #+#                 */
-/*   Updated: 2024/06/24 17:48:22 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/24 19:03:42 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,10 @@ static double	get_wall_distance(t_cube *cube, t_math *m, t_direction *side)
 	int		dir;
 
 	dir = *side;
-	if (*side > 1)
+	check_door_texture(cube, m, side);
+	if (*side == DOOR)
+		return (m->door_dist);
+	if (dir > 1)
 	{
 		wall_dist = m->side_dist[X] - m->delta_dist[X];
 		wall_x = cube->pc->pos_y + wall_dist * m->ray_dir[Y];
@@ -82,7 +85,6 @@ static double	get_wall_distance(t_cube *cube, t_math *m, t_direction *side)
 		wall_dist = m->side_dist[Y] - m->delta_dist[Y];
 		wall_x = cube->pc->pos_x + wall_dist * m->ray_dir[X];
 	}
-	check_door_texture(cube, m, side);
 	wall_x -= floor(wall_x);
 	cube->tex_x = (int)(wall_x * cube->textures[*side]->width);
 	if ((dir > 1 && m->ray_dir[X] < 0) || (dir <= 1 && m->ray_dir[Y] > 0))

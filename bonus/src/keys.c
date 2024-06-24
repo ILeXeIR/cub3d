@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/12 08:00:27 by mvan-ess      #+#    #+#                 */
-/*   Updated: 2024/06/21 17:14:07 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/24 20:00:15 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,8 @@ void	handle_keys(void *param)
 		rotate_camera(cube, -SPEED);
 	if (mlx_is_key_down(cube->mlx, MLX_KEY_SPACE))
 		open_close_door(cube);
+	if (mlx_is_key_down(cube->mlx, MLX_KEY_M))
+		hide_show_map(cube);
 }
 
 /**

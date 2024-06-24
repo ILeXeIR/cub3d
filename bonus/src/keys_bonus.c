@@ -6,7 +6,7 @@
 /*   By: alpetukh <alpetukh@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/21 16:43:42 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/21 19:27:27 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/24 20:04:55 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,13 @@ void	open_close_door(t_cube *cube)
 	if (door == NULL || door->timer > 0)
 		return ;
 	door->is_open = !door->is_open;
-	door->timer = 40;
+	door->timer = TIMER;
+}
+
+void	hide_show_map(t_cube *cube)
+{
+	if (cube->key_timer > 0)
+		return ;
+	cube->show_map = !cube->show_map;
+	cube->key_timer = 10;
 }
