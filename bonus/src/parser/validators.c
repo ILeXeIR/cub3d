@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   validators.c                                       :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/12 21:16:35 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/21 18:46:32 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   validators.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/12 21:16:35 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/24 11:21:03 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,6 @@ static char	*check_corners(t_cube *cube, int x, int y)
 	int	flag;
 
 	flag = 0;
-
 	flag += check_corner(cube, x - 1, y - 1);
 	flag += check_corner(cube, x + 1, y - 1);
 	flag += check_corner(cube, x - 1, y + 1);

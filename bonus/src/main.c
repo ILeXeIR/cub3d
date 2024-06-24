@@ -6,40 +6,11 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:45 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/23 18:30:09 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/24 12:38:40 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d_bonus.h"
-
-/**
- * @brief frees the t_cube struct
-*/
-static void	free_cube_struct(t_cube *cube)
-{
-	int		i;
-	t_door	*door;
-
-	while (cube->doors != NULL)
-	{
-		door = cube->doors;
-		cube->doors = door->next;
-		free(door);
-	}
-	if (cube->map != NULL)
-	{
-		i = 0;
-		while (i < cube->map_height && cube->map[i] != NULL)
-			free(cube->map[i++]);
-		free(cube->map);
-	}
-	i = -1;
-	while (++i < 6)
-	{
-		if (cube->textures[i] != NULL)
-			mlx_delete_texture(cube->textures[i]);
-	}
-}
 
 /**
  * @brief clean program and exit program;
@@ -61,12 +32,37 @@ void	clean_and_exit(t_cube *cube, int code, char *err_msg)
 		exit(code);
 }
 
+void	cube_bzero(t_cube *cube)
+{
+	int	i;
+
+	cube->mlx = NULL;
+	cube->image = NULL;
+	cube->map = NULL;
+	cube->pc = NULL;
+	cube->map_height = 0;
+	cube->map_width = 0;
+	cube->cursor_x = 0;
+	i = 0;
+	while (i < 6)
+	{
+		cube->textures[i] = NULL;
+		cube->sprite.fire[i] = NULL;
+		cube->sprite.ghost[i] = NULL;
+		i++;
+	}
+	cube->frames = 0;
+	cube->doors = NULL;
+	cube->sprite.anime = NULL;
+	cube->sprite.amount = 0;
+}
+
 int	main(int argc, char *argv[])
 {
 	t_cube		cube;
 	t_player	pc;
 
-	ft_bzero(&cube, sizeof(cube));
+	cube_bzero(&cube);
 	if (argc != 2)
 		clean_and_exit(&cube, 1, "Error\nOne argument 'filepath' required");
 	cube.pc = &pc;

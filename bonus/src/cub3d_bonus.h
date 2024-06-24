@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/23 19:22:54 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/24 12:40:12 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@
 # include "libft.h"
 # include "MLX42.h"
 
-# define WIDTH 2400 / 2
-# define HEIGHT 1600 / 2
+# define WIDTH 2400
+# define HEIGHT 1600
 # define SPEED 0.05
 # define X 1
 # define Y 0
@@ -76,7 +76,7 @@ typedef struct s_wall
 	int		height;
 	int		y_start;
 	int		y_stop;
-	double	wall_buf[WIDTH]; // save wall dist
+	double	wall_buf[WIDTH];
 }	t_wall;
 
 typedef struct s_player
@@ -108,7 +108,7 @@ typedef struct s_anime
 	struct s_anime	*next;
 }	t_anime;
 
-typedef	struct s_sp
+typedef struct s_sp
 {
 	double		sprite[2];
 	double		transform[2];
@@ -128,6 +128,7 @@ typedef struct s_sprite
 {
 	t_anime			*anime;
 	mlx_texture_t	*fire[6];
+	mlx_texture_t	*ghost[6];
 	int				amount;
 }	t_sprite;
 
@@ -153,10 +154,14 @@ typedef struct s_cube
 
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);
 int		delete_sprites(t_cube *cube);
+void	delete_anime(t_cube *cube);
+void	free_cube_struct(t_cube *cube);
 
 void	run_game(t_cube *cube);
 double	raycasting(t_cube *cube, uint32_t x, t_direction *side);
 int32_t	get_texture_color(mlx_texture_t *tex, int tex_y, int tex_x);
+int		get_color(t_cube *cube, uint32_t x_y[2], t_wall *wall,
+			t_direction side);
 
 // parser
 void	parse_map(t_cube *cube, char *filepath);
@@ -199,10 +204,13 @@ void	check_door_texture(t_cube *cube, t_math *m, t_direction *side);
 t_bool	can_go(t_cube *cube, int y, int x);
 int		is_wall(t_cube *cube, int y, int x);
 
-//sprite
+//sprites
 void	draw_sprites(t_cube *cube, t_wall wall);
 void	sort_sprites(t_cube *cube);
 void	order_sprites(t_cube *cube, int x, int y);
 
-int	get_sprite(t_cube *cube);
+int		get_sprite(t_cube *cube);
+void	position_anime(t_cube *cube);
+int		check_empty_space(t_cube *cube, int x, int y);
+int		count_posibilities(t_cube *cube);
 #endif

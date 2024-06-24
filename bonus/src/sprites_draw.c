@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sprites_draw.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/24 11:23:41 by mvan-ess          #+#    #+#             */
+/*   Updated: 2024/06/24 12:38:06 by mvan-ess         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d_bonus.h"
 
 int	get_calculation(t_cube *cube, t_sp *sp, int x, int y)
@@ -5,13 +17,13 @@ int	get_calculation(t_cube *cube, t_sp *sp, int x, int y)
 	sp->sprite[X] = x - cube->pc->pos_x;
 	sp->sprite[Y] = y - cube->pc->pos_y;
 	sp->inv_det = 1.0 / (cube->pc->plane_x * cube->pc->dir_y
-		- cube->pc->dir_x * cube->pc->plane_y);
+			- cube->pc->dir_x * cube->pc->plane_y);
 	sp->transform[X] = sp->inv_det * (cube->pc->dir_y * sp->sprite[X]
-		- cube->pc->dir_x * sp->sprite[Y]);
+			- cube->pc->dir_x * sp->sprite[Y]);
 	sp->transform[Y] = sp->inv_det * (-cube->pc->plane_y * sp->sprite[X]
-		+ cube->pc->plane_x * sp->sprite[Y]);
-	sp->sprite_screen[X] = (int)((WIDTH / 2) *
-		(1 + sp->transform[X]/ sp->transform[Y]));
+			+ cube->pc->plane_x * sp->sprite[Y]);
+	sp->sprite_screen[X] = (int)((WIDTH / 2)
+			* (1 + sp->transform[X] / sp->transform[Y]));
 	sp->sprite_height = abs((int)(HEIGHT / (sp->transform[Y])));
 	sp->draw_start[Y] = -sp->sprite_height / 2 + HEIGHT / 2;
 	if (sp->draw_start[Y] < 0)
@@ -26,14 +38,13 @@ int	get_calculation(t_cube *cube, t_sp *sp, int x, int y)
 	sp->draw_stop[X] = sp->sprite_width / 2 + sp->sprite_screen[X];
 	if (sp->draw_stop[X] >= WIDTH)
 		sp->draw_stop[X] = WIDTH - 1;
-	// printf("calculation: %d %d\n", sp->draw_start[X], sp->draw_start[Y]);
 	return (sp->draw_start[X]);
 }
 
 void	draw_sprite(t_cube *cube, t_sp sp, t_anime *current, int x_y[2])
 {
 	int	frame;
-	
+
 	frame = cube->frame;
 	sp.d = (x_y[Y]) * 256 - HEIGHT * 128 + sp.sprite_height * 128;
 	sp.tex_y = ((sp.d * current->png[frame]->height) / sp.sprite_height) / 256;
@@ -51,16 +62,16 @@ void	draw_sprites(t_cube *cube, t_wall wall)
 	current = cube->sprite.anime;
 	while (current)
 	{
-		cube->frame = cube->frames / 10 % current->frames;
+		cube->frame = cube->frames / 3 % current->frames;
 		x_y[X] = get_calculation(cube, &sp, current->x, current->y);
 		while (x_y[X] < sp.draw_stop[X])
 		{
-			sp.tex_x = (int)(256 * (x_y[X] - (-(sp.sprite_width)
-				/ 2 + sp.sprite_screen[X])) * current->png[cube->frame]->width) / sp.sprite_width / 256;
+			sp.tex_x = (int)(256 * (x_y[X] - (-(sp.sprite_width) / 2
+				+ sp.sprite_screen[X])) * current->png[cube->frame]->width)
+				/ sp.sprite_width / 256;
 			if (sp.transform[Y] > 0 && x_y[X] > 0 && x_y[X] < WIDTH
 				&& sp.transform[Y] < wall.wall_buf[x_y[X]])
 			{
-				
 				x_y[Y] = sp.draw_start[Y] - 1;
 				while (++x_y[Y] < sp.draw_stop[Y])
 					draw_sprite(cube, sp, current, x_y);
