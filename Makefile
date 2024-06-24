@@ -36,7 +36,7 @@ endif
 BONUS_SOURCES = main.c game.c math.c minimap.c keys.c utils.c doors.c\
 		  		file_parsing.c map_attributes.c map_parsing.c parser_utils.c \
 		  		player_init.c validators.c validation_bonus.c keys_bonus.c \
-				sprites.c sprites1.c
+				sprites.c sprites1.c init_sprites.c
 BONUS_OBJECTS = $(addprefix $(BONUS_OBJ_DIR)/, $(BONUS_SOURCES:.c=.o))
 
 CFLAGS += -Wall -Wextra -Werror -Ofast -g3
