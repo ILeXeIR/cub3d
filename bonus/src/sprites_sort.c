@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 11:21:09 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/24 11:32:10 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/24 16:45:30 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	order_sprites(t_cube *cube, int x, int y)
 
 void	swap_sprites(t_anime **sprite1, t_anime **sprite2)
 {
-	int				tmp;
+	double			tmp;
 	mlx_texture_t	**img;
 	double			dist;
 
