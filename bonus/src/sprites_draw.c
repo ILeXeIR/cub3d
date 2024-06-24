@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 11:23:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/24 17:13:52 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/24 17:20:08 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ void	draw_sprite(t_cube *cube, t_sp sp, t_anime *current, int x_y[2])
 	sp.d = (x_y[Y]) * 256 - HEIGHT * 128 + sp.sprite_height * 128;
 	sp.tex_y = ((sp.d * current->png[frame]->height) / sp.sprite_height) / 256;
 	sp.color = get_texture_color(current->png[frame], sp.tex_y, sp.tex_x);
-	if ((int)sp.color != -1 && (sp.color & 0x00FFFFFF) != 0)
+	if ((int)sp.color != -1)
 		mlx_put_pixel(cube->image, x_y[X], x_y[Y], sp.color);
 }
 
