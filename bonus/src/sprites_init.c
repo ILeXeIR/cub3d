@@ -6,70 +6,19 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 10:16:34 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/24 16:27:57 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/25 12:07:16 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d_bonus.h"
 
-int	get_fire(t_cube *cube)
-{
-	cube->sprite.fire[0] = NULL;
-	cube->sprite.fire[0] = mlx_load_png("textures/fire/fire0.png");
-	if (!cube->sprite.fire[0])
-		return (1);
-	cube->sprite.fire[1] = NULL;
-	cube->sprite.fire[1] = mlx_load_png("textures/fire/fire1.png");
-	if (!cube->sprite.fire[1])
-		return (1);
-	cube->sprite.fire[2] = NULL;
-	cube->sprite.fire[2] = mlx_load_png("textures/fire/fire2.png");
-	if (!cube->sprite.fire[2])
-		return (1);
-	cube->sprite.fire[3] = NULL;
-	cube->sprite.fire[3] = mlx_load_png("textures/fire/fire3.png");
-	if (!cube->sprite.fire[3])
-		return (1);
-	cube->sprite.fire[4] = NULL;
-	cube->sprite.fire[4] = mlx_load_png("textures/fire/fire4.png");
-	if (!cube->sprite.fire[4])
-		return (1);
-	cube->sprite.fire[5] = NULL;
-	cube->sprite.fire[5] = mlx_load_png("textures/fire/fire5.png");
-	if (!cube->sprite.fire[5])
-		return (1);
-	return (0);
-}
-
-int	get_ghost(t_cube *cube)
-{
-	cube->sprite.ghost[0] = NULL;
-	cube->sprite.ghost[0] = mlx_load_png("textures/ghost/ghost0.png");
-	if (!cube->sprite.ghost[0])
-		return (1);
-	cube->sprite.ghost[1] = NULL;
-	cube->sprite.ghost[1] = mlx_load_png("textures/ghost/ghost1.png");
-	if (!cube->sprite.ghost[1])
-		return (1);
-	cube->sprite.ghost[2] = NULL;
-	cube->sprite.ghost[2] = mlx_load_png("textures/ghost/ghost2.png");
-	if (!cube->sprite.ghost[2])
-		return (1);
-	cube->sprite.ghost[3] = NULL;
-	cube->sprite.ghost[3] = mlx_load_png("textures/ghost/ghost3.png");
-	if (!cube->sprite.ghost[3])
-		return (1);
-	cube->sprite.ghost[4] = NULL;
-	cube->sprite.ghost[4] = mlx_load_png("textures/ghost/ghost4.png");
-	if (!cube->sprite.ghost[4])
-		return (1);
-	cube->sprite.ghost[5] = NULL;
-	cube->sprite.ghost[5] = mlx_load_png("textures/ghost/ghost5.png");
-	if (!cube->sprite.ghost[5])
-		return (1);
-	return (0);
-}
-
+/**
+ * @brief creates a new animation;
+ * @param x x-coordinate of sprite;
+ * @param y y-coordinate of sprite;
+ * @param sort 0 for fire, 1 for ghost;
+ * @return new t_anime or NULL if malloc fails;
+*/
 t_anime	*new_anime(mlx_texture_t **png, int x, int y, int sort)
 {
 	t_anime	*new;
@@ -86,6 +35,13 @@ t_anime	*new_anime(mlx_texture_t **png, int x, int y, int sort)
 	return (new);
 }
 
+/**
+ * @brief makes sprite linked list with right animation;
+ * @param x x-coordinate of sprite;
+ * @param y y-coordinate of sprite;
+ * @param sort 0 for fire, 1 for ghost;
+ * @return 0 by succes, 1 by malloc fail
+*/
 int	get_anime(t_cube *cube, int x, int y, int sort)
 {
 	t_anime	*current;
@@ -93,9 +49,9 @@ int	get_anime(t_cube *cube, int x, int y, int sort)
 	if (cube->sprite.anime == NULL)
 	{
 		if (sort == 0)
-		cube->sprite.anime = new_anime(cube->sprite.fire, x, y, 1);
+			cube->sprite.anime = new_anime(cube->sprite.fire, x, y, sort);
 		else
-			cube->sprite.anime = new_anime(cube->sprite.ghost, x, y, 2);
+			cube->sprite.anime = new_anime(cube->sprite.ghost, x, y, sort);
 		if (!cube->sprite.anime)
 			return (1);
 		return (0);
@@ -104,54 +60,61 @@ int	get_anime(t_cube *cube, int x, int y, int sort)
 	while (current->next != NULL)
 		current = current->next;
 	if (sort == 0)
-		current->next = new_anime(cube->sprite.fire, x, y, 1);
+		current->next = new_anime(cube->sprite.fire, x, y, sort);
 	else
-		current->next = new_anime(cube->sprite.ghost, x, y, 2);
+		current->next = new_anime(cube->sprite.ghost, x, y, sort);
 	if (!current->next)
-			return (1);
+		return (1);
 	return (0);
 }
 
-int	get_amount(t_cube *cube)
+/**
+ * @brief search in map for sprite chars and makes an animation;
+ * @param error changes in 1 if malloc fails;
+*/
+void	get_amount(t_cube *cube, int *error)
 {
 	int	y;
 	int	x;
 
 	y = 0;
-	while (y < cube->map_height - 1)
+	while (*error == 0 && y < cube->map_height - 1)
 	{
 		x = 0;
-		while (x < cube->map_width - 1)
+		while (*error == 0 && x < cube->map_width - 1)
 		{
-			if (cube->map[y][x] == 'F')
-			{
-				cube->sprite.amount_f++;
-				get_anime(cube, x, y, 0);
-			}
-			if (cube->map[y][x] == 'G')
-			{
-				get_anime(cube, x, y, 1);
-				cube->sprite.amount_g++;
-			}
 			if (cube->map[y][x] == 'G' || cube->map[y][x] == 'F')
+			{
+				if (cube->map[y][x] == 'F')
+					*error = get_anime(cube, x, y, 0);
+				else
+					*error = get_anime(cube, x, y, 1);
+				cube->sprite.amount++;
 				cube->map[y][x] = '0';
+			}
 			x++;
 		}
 		y++;
 	}
-	return (0);
 }
 
+/**
+ * @brief makes a linked list of sprites and gives right textures;
+ * @return 0 by success and 1 by error;
+*/
 int	get_sprite(t_cube *cube)
 {
-	get_amount(cube);
-	if (cube->sprite.amount_g == 0 && cube->sprite.amount_f == 0)
+	int	error;
+
+	error = 0;
+	get_amount(cube, &error);
+	if (error == 1)
+		return (1);
+	if (cube->sprite.amount == 0)
 		return (0);
 	if (get_fire(cube))
 		return (delete_sprites(cube));
 	if (get_ghost(cube))
 		return (delete_sprites(cube));
-	if (get_amount(cube))
-		return (1);
 	return (0);
 }

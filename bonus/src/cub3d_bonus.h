@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   cub3d_bonus.h                                      :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/24 19:59:56 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   cub3d_bonus.h                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/25 11:57:53 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,8 +132,7 @@ typedef struct s_sprite
 	t_anime			*anime;
 	mlx_texture_t	*fire[6];
 	mlx_texture_t	*ghost[6];
-	int				amount_f;
-	int				amount_g;
+	int				amount;
 }	t_sprite;
 
 typedef struct s_cube
@@ -220,4 +219,6 @@ int		get_sprite(t_cube *cube);
 void	position_anime(t_cube *cube);
 int		check_empty_space(t_cube *cube, int x, int y);
 int		count_posibilities(t_cube *cube);
+int		get_ghost(t_cube *cube);
+int		get_fire(t_cube *cube);
 #endif

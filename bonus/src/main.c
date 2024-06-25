@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   main.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 16:31:45 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/24 20:04:30 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 16:31:45 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/25 12:04:10 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,8 +54,7 @@ void	cube_bzero(t_cube *cube)
 	cube->frames = 0;
 	cube->doors = NULL;
 	cube->sprite.anime = NULL;
-	cube->sprite.amount_g = 0;
-	cube->sprite.amount_f = 0;
+	cube->sprite.amount = 0;
 	cube->show_map = TRUE;
 	cube->key_timer = 0;
 }
@@ -71,7 +70,7 @@ int	main(int argc, char *argv[])
 	cube.pc = &pc;
 	parse_map(&cube, argv[1]);
 	if (get_sprite(&cube))
-		clean_and_exit(&cube, 2, "Error\nTexture fault");
+		clean_and_exit(&cube, 1, "Error\nSprite fault");
 	run_game(&cube);
 	clean_and_exit(&cube, 0, NULL);
 	return (0);

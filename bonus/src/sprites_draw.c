@@ -6,12 +6,35 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 11:23:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/24 17:20:08 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/25 12:19:36 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d_bonus.h"
 
+/**
+ * @brief scales the texture to choose the right pixel and gets /draw the color;
+ * @param sp contains all the variables, nessacery for the math;
+ * @param current sprite to draw;
+ * @param x_y position where to draw on the screen;
+*/
+void	draw_sprite(t_cube *cube, t_sp sp, t_anime *current, int x_y[2])
+{
+	int	frame;
+
+	frame = cube->frame;
+	sp.d = (x_y[Y]) * 256 - HEIGHT * 128 + sp.sprite_height * 128;
+	sp.tex_y = ((sp.d * current->png[frame]->height) / sp.sprite_height) / 256;
+	sp.color = get_texture_color(current->png[frame], sp.tex_y, sp.tex_x);
+	if ((int)sp.color != -1)
+		mlx_put_pixel(cube->image, x_y[X], x_y[Y], sp.color);
+}
+
+/**
+ * @brief calculates where the sprite is on the screen;
+ * @param sp contains all the variables, nessacery for the math;
+ * @return int with start x position for drawing;
+*/
 int	calculate_sprite_size(t_sp *sp)
 {
 	sp->sprite_height = abs((int)(HEIGHT / (sp->transform[Y])));
@@ -31,6 +54,14 @@ int	calculate_sprite_size(t_sp *sp)
 	return (sp->draw_start[X]);
 }
 
+/**
+ * @brief calculates relative distance, inverse of the determinant, transform it 
+ * in a matrix and get the sprite postition;
+ * @param sp contains all the variables, nessacery for the math;
+ * @param x position of the sprite in the map;
+ * @param y position of the sprite in the map;
+ * @return int with start x position for drawing;
+*/
 int	get_calculation(t_cube *cube, t_sp *sp, double x, double y)
 {
 	sp->sprite[X] = x - cube->pc->pos_x;
@@ -46,18 +77,10 @@ int	get_calculation(t_cube *cube, t_sp *sp, double x, double y)
 	return (calculate_sprite_size(sp));
 }
 
-void	draw_sprite(t_cube *cube, t_sp sp, t_anime *current, int x_y[2])
-{
-	int	frame;
-
-	frame = cube->frame;
-	sp.d = (x_y[Y]) * 256 - HEIGHT * 128 + sp.sprite_height * 128;
-	sp.tex_y = ((sp.d * current->png[frame]->height) / sp.sprite_height) / 256;
-	sp.color = get_texture_color(current->png[frame], sp.tex_y, sp.tex_x);
-	if ((int)sp.color != -1)
-		mlx_put_pixel(cube->image, x_y[X], x_y[Y], sp.color);
-}
-
+/**
+ * @brief draws sprite one by one, back to front;
+ * @param wall contains all wall distances of x;
+*/
 void	draw_sprites(t_cube *cube, t_wall wall)
 {
 	t_anime	*current;

@@ -6,12 +6,17 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 11:21:09 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/24 16:45:30 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/25 11:10:54 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d_bonus.h"
 
+/**
+ * @brief calculates the distance from sprite to player before order;
+ * @param x position player;
+ * @param y position player;
+*/
 void	order_sprites(t_cube *cube, int x, int y)
 {
 	t_anime		*current;
@@ -25,6 +30,9 @@ void	order_sprites(t_cube *cube, int x, int y)
 	}
 }
 
+/**
+ * @brief swaps all information from sprites;
+*/
 void	swap_sprites(t_anime **sprite1, t_anime **sprite2)
 {
 	double			tmp;
@@ -45,6 +53,9 @@ void	swap_sprites(t_anime **sprite1, t_anime **sprite2)
 	(*sprite2)->png = img;
 }
 
+/**
+ * @brief bubblesort to sort by distance, far to close;
+*/
 void	sort_sprites(t_cube *cube)
 {
 	t_anime		*current;
