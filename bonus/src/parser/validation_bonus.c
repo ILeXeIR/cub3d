@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/20 14:52:15 by mvan-ess      #+#    #+#                 */
-/*   Updated: 2024/06/20 19:59:14 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/25 18:08:53 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	check_corner(t_cube *cube, int x, int y)
 		return (0);
 	if (y < 0 || y >= cube->map_height)
 		return (0);
-	if (cube->map[y][x] == '0')
+	if (cube->map[y][x] != '1' && cube->map[y][x] != ' ')
 		return (1);
 	return (0);
 }

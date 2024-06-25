@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   validators.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/12 21:16:35 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/24 11:21:03 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   validators.c                                       :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/12 21:16:35 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/25 18:21:09 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,11 +40,11 @@ static t_bool	is_valid_row(char *row, int len)
 	{
 		while (i < len && row[i] == ' ')
 			i++;
-		if (row[i] == '0')
+		if (i < len && row[i] != '1')
 			return (FALSE);
 		while (i < len && row[i] != ' ')
 			i++;
-		if (row[i - 1] == '0')
+		if (row[i - 1] != '1' && row[i - 1] != ' ')
 			return (FALSE);
 	}
 	return (TRUE);
