@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 11:23:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/25 12:19:36 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/25 17:05:25 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ void	draw_sprites(t_cube *cube, t_wall wall)
 		x_y[X] = get_calculation(cube, &sp, current->x, current->y);
 		while (x_y[X] < sp.draw_stop[X])
 		{
-			sp.tex_x = (int)(256 * (x_y[X] - (-(sp.sprite_width) / 2
+			sp.tex_x = (int)(256 * (x_y[X] - (-(sp.sprite_width) / 2 \
 				+ sp.sprite_screen[X])) * current->png[cube->frame]->width)
 				/ sp.sprite_width / 256;
 			if (sp.transform[Y] > 0 && x_y[X] > 0 && x_y[X] < WIDTH
