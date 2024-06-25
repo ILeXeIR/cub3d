@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/25 20:50:52 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/25 21:31:39 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ static void	draw_screen(t_cube *cube, t_wall *wall)
 	while (x_y[X] < cube->image->width)
 	{
 		wall->distance = raycasting(cube, x_y[X], &side);
-
 		wall->wall_buf[x_y[X]] = wall->distance;
 		describe_wall(wall, cube, side);
 		x_y[Y] = 0;

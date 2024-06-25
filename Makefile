@@ -40,7 +40,7 @@ BONUS_SOURCES = main.c game.c math.c minimap.c keys.c utils.c doors.c\
 				delete.c color.c
 BONUS_OBJECTS = $(addprefix $(BONUS_OBJ_DIR)/, $(BONUS_SOURCES:.c=.o))
 
-CFLAGS += -Wall -Wextra -Werror -Ofast -g3
+CFLAGS += -Wall -Wextra -Werror -Ofast
 
 all: $(NAME)
 

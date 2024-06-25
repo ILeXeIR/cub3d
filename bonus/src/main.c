@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:45 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/25 21:03:30 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/25 21:30:45 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,29 +37,6 @@ void	cube_bzero(t_cube *cube, t_player *pc, t_sprite *sprite)
 	ft_bzero(pc, sizeof(t_player));
 	ft_bzero(sprite, sizeof(t_sprite));
 	cube->show_map = TRUE;
-	// int	i;
-
-	// cube->mlx = NULL;
-	// cube->image = NULL;
-	// cube->map = NULL;
-	// cube->pc = NULL;
-	// cube->map_height = 0;
-	// cube->map_width = 0;
-	// cube->cursor_x = 0;
-	// i = 0;
-	// while (i < 6)
-	// {
-	// 	cube->textures[i] = NULL;
-	// 	sprite->fire[i] = NULL;
-	// 	sprite->ghost[i] = NULL;
-	// 	i++;
-	// }
-	// cube->frames = 0;
-	// cube->doors = NULL;
-	// sprite->anime = NULL;
-	// sprite->amount = 0;
-	// cube->show_map = TRUE;
-	// cube->key_timer = 0;
 	cube->pc = pc;
 	cube->sprite = sprite;
 }
