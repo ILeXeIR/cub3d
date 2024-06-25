@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/20 19:07:31 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/25 20:41:21 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
  * @brief returns a color of a texture pixel with (tex_x, tex_y) coordinates;
  * @return int32_t with color;
 */
-int32_t	get_texture_color(mlx_texture_t *tex, t_cube *cube)
+static int32_t	get_texture_color(mlx_texture_t *tex, t_cube *cube)
 {
 	int	i;
 	int	rgba[4];
@@ -47,7 +47,7 @@ int	get_color(t_cube *cube, uint32_t x_y[2], t_wall *wall, t_direction side)
 /**
  * @brief sets variables after wall calculation to determine right pixel/color;
 */
-void	describe_wall(t_wall *wall, t_cube *cube, t_direction side)
+static void	describe_wall(t_wall *wall, t_cube *cube, t_direction side)
 {
 	uint32_t	tex_height;
 
@@ -63,7 +63,7 @@ void	describe_wall(t_wall *wall, t_cube *cube, t_direction side)
  * @brief draws pixels on screen after calculation;
  * @param param void pointer to t_cube cube information;
 */
-void	draw_screen(void *param)
+static void	draw_screen(void *param)
 {
 	t_cube		*cube;
 	uint32_t	x_y[2];

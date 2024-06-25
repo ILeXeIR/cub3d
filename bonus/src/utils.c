@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/21 17:10:33 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/24 19:47:50 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/25 20:43:13 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ t_bool	can_go(t_cube *cube, int y, int x)
 	return (FALSE);
 }
 
-int	is_door(t_cube *cube, t_math *m, t_direction side, t_door *door)
+static int	is_door(t_cube *cube, t_math *m, t_direction side, t_door *door)
 {
 	double	wall_x;
 

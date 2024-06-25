@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   sprites_sort.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/24 11:21:09 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/25 11:10:54 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   sprites_sort.c                                     :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/24 11:21:09 by mvan-ess      #+#    #+#                 */
+/*   Updated: 2024/06/25 20:32:29 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d_bonus.h"
+#include "../cub3d_bonus.h"
 
 /**
  * @brief calculates the distance from sprite to player before order;
@@ -21,7 +21,7 @@ void	order_sprites(t_cube *cube, int x, int y)
 {
 	t_anime		*current;
 
-	current = cube->sprite.anime;
+	current = cube->sprite->anime;
 	while (current)
 	{
 		current->dist = ((x - current->x) * (x - current->x)
@@ -33,7 +33,7 @@ void	order_sprites(t_cube *cube, int x, int y)
 /**
  * @brief swaps all information from sprites;
 */
-void	swap_sprites(t_anime **sprite1, t_anime **sprite2)
+static void	swap_sprites(t_anime **sprite1, t_anime **sprite2)
 {
 	double			tmp;
 	mlx_texture_t	**img;
@@ -64,7 +64,7 @@ void	sort_sprites(t_cube *cube)
 	swap = 1;
 	while (swap)
 	{
-		current = cube->sprite.anime;
+		current = cube->sprite->anime;
 		swap = 0;
 		while (current)
 		{

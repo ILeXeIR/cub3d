@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/12 21:16:35 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/25 18:21:09 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/25 20:35:03 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ static char	*check_corners(t_cube *cube, int x, int y)
  * @brief validates the map lines and columns;
  * @return error msg or NULL by success;
 */
-char	*validate_map_rows(t_cube *cube)
+static char	*validate_map_rows(t_cube *cube)
 {
 	int		i;
 	char	*row;

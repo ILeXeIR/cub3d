@@ -23,7 +23,7 @@ OBJECTS = $(addprefix $(OBJ_DIR)/, $(SOURCES:.c=.o))
 
 # bonus
 BONUS_OBJ_DIR = bonus/obj
-BONUS_DIRS = bonus bonus/src bonus/src/parser
+BONUS_DIRS = bonus/src bonus/src/parser bonus/src/sprites
 
 ifeq ($(MAKECMDGOALS), bonus)
 	vpath %.c $(BONUS_DIRS)

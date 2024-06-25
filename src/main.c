@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2024/06/10 16:31:45 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/20 16:51:42 by alpetukh      ########   odam.nl         */
+/*   Updated: 2024/06/25 21:06:26 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ int	main(int argc, char *argv[])
 	t_cube		cube;
 	t_player	pc;
 
-	ft_bzero(&cube, sizeof(cube));
+	ft_bzero(&cube, sizeof(t_cube));
 	if (argc != 2)
 		clean_and_exit(&cube, 1, "Error\nOne argument 'filepath' required");
 	cube.pc = &pc;

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   game.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/25 17:19:26 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   game.c                                             :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/25 20:50:52 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 /**
  * @brief sets variables after wall calculation to determine right pixel/color;
 */
-void	describe_wall(t_wall *wall, t_cube *cube, t_direction side)
+static void	describe_wall(t_wall *wall, t_cube *cube, t_direction side)
 {
 	uint32_t	tex_height;
 
@@ -31,7 +31,7 @@ void	describe_wall(t_wall *wall, t_cube *cube, t_direction side)
  * @brief draws pixels on screen after calculation;
  * @param param void pointer to t_cube cube information;
 */
-void	draw_screen(t_cube *cube, t_wall *wall)
+static void	draw_screen(t_cube *cube, t_wall *wall)
 {
 	uint32_t	x_y[2];
 	t_direction	side;
@@ -40,7 +40,7 @@ void	draw_screen(t_cube *cube, t_wall *wall)
 	while (x_y[X] < cube->image->width)
 	{
 		wall->distance = raycasting(cube, x_y[X], &side);
-		
+
 		wall->wall_buf[x_y[X]] = wall->distance;
 		describe_wall(wall, cube, side);
 		x_y[Y] = 0;
@@ -56,7 +56,7 @@ void	draw_screen(t_cube *cube, t_wall *wall)
 	}
 }
 
-void	draw(void *param)
+static void	draw(void *param)
 {
 	t_cube		*cube;
 	t_wall		wall;
@@ -79,7 +79,6 @@ void	draw(void *param)
 */
 void	run_game(t_cube *cube)
 {
-	cube->frames = 0;
 	cube->mlx = mlx_init(WIDTH, HEIGHT, "Cub3D", true);
 	if (cube->mlx == NULL)
 		clean_and_exit(cube, 1, "Error\nmlx_init");

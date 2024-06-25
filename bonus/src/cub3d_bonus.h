@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   cub3d_bonus.h                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/25 17:41:19 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   cub3d_bonus.h                                      :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/10 16:31:36 by alpetukh      #+#    #+#                 */
+/*   Updated: 2024/06/25 20:45:10 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -153,14 +153,13 @@ typedef struct s_cube
 	int				frames;
 	int				frame;
 	t_door			*doors;
-	t_sprite		sprite;
+	t_sprite		*sprite;
 	t_bool			show_map;
 	int				key_timer;
 }	t_cube;
 
 void	clean_and_exit(t_cube *cube, int code, char *err_msg);
-int		delete_sprites(t_cube *cube);
-void	delete_anime(t_cube *cube);
+int		delete_sprites(t_sprite *sprite);
 void	free_cube_struct(t_cube *cube);
 
 void	run_game(t_cube *cube);
@@ -220,6 +219,6 @@ int		get_sprite(t_cube *cube);
 void	position_anime(t_cube *cube);
 int		check_empty_space(t_cube *cube, int x, int y);
 int		count_posibilities(t_cube *cube);
-int		get_ghost(t_cube *cube);
-int		get_fire(t_cube *cube);
+int		get_ghost(t_sprite *sprite);
+int		get_fire(t_sprite *sprite);
 #endif

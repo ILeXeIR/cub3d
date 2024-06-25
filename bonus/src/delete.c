@@ -1,47 +1,43 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   delete.c                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/24 11:12:58 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/24 12:38:49 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   delete.c                                           :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/24 11:12:58 by mvan-ess      #+#    #+#                 */
+/*   Updated: 2024/06/25 21:12:09 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d_bonus.h"
 
-int	delete_sprites(t_cube *cube)
+int	delete_sprites(t_sprite *sprite)
 {
 	int	i;
 
 	i = 0;
 	while (i < 6)
 	{
-		if (cube->sprite.fire[i])
-			mlx_delete_texture(cube->sprite.fire[i]);
-		if (cube->sprite.ghost[i])
-			mlx_delete_texture(cube->sprite.ghost[i]);
+		if (sprite->fire[i])
+			mlx_delete_texture(sprite->fire[i]);
+		if (sprite->ghost[i])
+			mlx_delete_texture(sprite->ghost[i]);
 		i++;
 	}
 	return (1);
 }
 
-void	delete_anime(t_cube *cube)
+static void	delete_anime(t_sprite *sprite)
 {
-	t_anime	*current;
+	t_anime	*anime;
 
-	if (cube->sprite.anime == NULL)
-		return ;
-	current = cube->sprite.anime->next;
-	while (current)
+	while (sprite->anime != NULL)
 	{
-		free(cube->sprite.anime);
-		cube->sprite.anime = current;
-		current = current->next;
+		anime = sprite->anime;
+		sprite->anime = anime->next;
+		free(anime);
 	}
-	free(cube->sprite.anime);
 }
 
 /**
@@ -52,8 +48,8 @@ void	free_cube_struct(t_cube *cube)
 	int		i;
 	t_door	*door;
 
-	delete_anime(cube);
-	delete_sprites(cube);
+	delete_anime(cube->sprite);
+	delete_sprites(cube->sprite);
 	while (cube->doors != NULL)
 	{
 		door = cube->doors;

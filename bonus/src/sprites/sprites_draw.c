@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   sprites_draw.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/06/24 11:23:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/25 17:23:26 by mvan-ess         ###   ########.fr       */
+/*                                                        ::::::::            */
+/*   sprites_draw.c                                     :+:    :+:            */
+/*                                                     +:+                    */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
+/*                                                   +#+                      */
+/*   Created: 2024/06/24 11:23:41 by mvan-ess      #+#    #+#                 */
+/*   Updated: 2024/06/25 20:31:03 by alpetukh      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d_bonus.h"
+#include "../cub3d_bonus.h"
 
 /**
  * @brief scales the texture to choose the right pixel and gets /draw the color;
@@ -18,7 +18,7 @@
  * @param current sprite to draw;
  * @param x_y position where to draw on the screen;
 */
-void	draw_sprite(t_cube *cube, t_sp sp, t_anime *current, int x_y[2])
+static void	draw_sprite(t_cube *cube, t_sp sp, t_anime *current, int x_y[2])
 {
 	int	frame;
 
@@ -35,7 +35,7 @@ void	draw_sprite(t_cube *cube, t_sp sp, t_anime *current, int x_y[2])
  * @param sp contains all the variables, nessacery for the math;
  * @return int with start x position for drawing;
 */
-int	calculate_sprite_size(t_sp *sp)
+static int	calculate_sprite_size(t_sp *sp)
 {
 	sp->sprite_height = abs((int)(HEIGHT / (sp->transform[Y])));
 	sp->draw_start[Y] = -sp->sprite_height / 2 + HEIGHT / 2;
@@ -62,16 +62,15 @@ int	calculate_sprite_size(t_sp *sp)
  * @param y position of the sprite in the map;
  * @return int with start x position for drawing;
 */
-int	get_calculation(t_cube *cube, t_sp *sp, double x, double y)
+static int	get_calculation(t_player *pc, t_sp *sp, double x, double y)
 {
-	sp->sprite[X] = x - cube->pc->pos_x;
-	sp->sprite[Y] = y - cube->pc->pos_y;
-	sp->inv_det = 1.0 / (cube->pc->plane_x * cube->pc->dir_y
-			- cube->pc->dir_x * cube->pc->plane_y);
-	sp->transform[X] = sp->inv_det * (cube->pc->dir_y * sp->sprite[X]
-			- cube->pc->dir_x * sp->sprite[Y]);
-	sp->transform[Y] = sp->inv_det * (-cube->pc->plane_y * sp->sprite[X]
-			+ cube->pc->plane_x * sp->sprite[Y]);
+	sp->sprite[X] = x - pc->pos_x;
+	sp->sprite[Y] = y - pc->pos_y;
+	sp->inv_det = 1.0 / (pc->plane_x * pc->dir_y - pc->dir_x * pc->plane_y);
+	sp->transform[X] = sp->inv_det * (pc->dir_y * sp->sprite[X]
+			- pc->dir_x * sp->sprite[Y]);
+	sp->transform[Y] = sp->inv_det * (-pc->plane_y * sp->sprite[X]
+			+ pc->plane_x * sp->sprite[Y]);
 	sp->sprite_screen[X] = (int)((WIDTH / 2)
 			* (1 + sp->transform[X] / sp->transform[Y]));
 	return (calculate_sprite_size(sp));
@@ -87,11 +86,11 @@ void	draw_sprites(t_cube *cube, t_wall wall)
 	t_sp	sp;
 	int		x_y[2];
 
-	current = cube->sprite.anime;
+	current = cube->sprite->anime;
 	while (current)
 	{
 		cube->frame = cube->frames / SPRITE_SPEED % current->frames;
-		x_y[X] = get_calculation(cube, &sp, current->x, current->y);
+		x_y[X] = get_calculation(cube->pc, &sp, current->x, current->y);
 		while (x_y[X] < sp.draw_stop[X])
 		{
 			sp.tex_x = (int)(256 * (x_y[X] - (-(sp.sprite_width) / 2 \
