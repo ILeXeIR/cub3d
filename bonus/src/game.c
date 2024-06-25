@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        ::::::::            */
-/*   game.c                                             :+:    :+:            */
-/*                                                     +:+                    */
-/*   By: mvan-ess <mvan-ess@student.codam.nl>         +#+                     */
-/*                                                   +#+                      */
-/*   Created: 2024/06/10 19:58:39 by alpetukh      #+#    #+#                 */
-/*   Updated: 2024/06/24 19:52:53 by alpetukh      ########   odam.nl         */
+/*                                                        :::      ::::::::   */
+/*   game.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/10 19:58:39 by alpetukh          #+#    #+#             */
+/*   Updated: 2024/06/25 17:19:26 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ void	draw_screen(t_cube *cube, t_wall *wall)
 	while (x_y[X] < cube->image->width)
 	{
 		wall->distance = raycasting(cube, x_y[X], &side);
+		
 		wall->wall_buf[x_y[X]] = wall->distance;
 		describe_wall(wall, cube, side);
 		x_y[Y] = 0;

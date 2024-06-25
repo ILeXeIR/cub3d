@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/10 16:31:36 by alpetukh          #+#    #+#             */
-/*   Updated: 2024/06/25 11:57:53 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/25 17:21:16 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@
 # define Y 0
 # define MM_PIXEL 50
 # define TIMER 20
+# define SPRITE_SPEED 3
 
 typedef enum e_bool
 {

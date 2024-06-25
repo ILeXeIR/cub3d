@@ -6,7 +6,7 @@
 /*   By: mvan-ess <mvan-ess@student.codam.nl>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/24 11:23:41 by mvan-ess          #+#    #+#             */
-/*   Updated: 2024/06/25 17:05:25 by mvan-ess         ###   ########.fr       */
+/*   Updated: 2024/06/25 17:20:38 by mvan-ess         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ void	draw_sprites(t_cube *cube, t_wall wall)
 	current = cube->sprite.anime;
 	while (current)
 	{
-		cube->frame = cube->frames / 3 % current->frames;
+		cube->frame = cube->frames / SPRITE_SPEED % current->frames;
 		x_y[X] = get_calculation(cube, &sp, current->x, current->y);
 		while (x_y[X] < sp.draw_stop[X])
 		{
