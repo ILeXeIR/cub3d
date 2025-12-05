@@ -35,6 +35,8 @@ Project built by a team of two students at Codam (42 Network): **Merel** and **m
 - Map validation
 - Door mechanics
 
+---
+
 ## ⌨️ Controls
 | Action           | Key / Input    |
 | ---------------- | -------------- |
@@ -44,9 +46,12 @@ Project built by a team of two students at Codam (42 Network): **Merel** and **m
 | Strafe right     | D              |
 | Rotate left      | ←              |
 | Rotate right     | →              |
-| Open/close door  | E              |
+| Open/close door  | Space          |
+| Show/hide minimap| M              |
 | Mouse look       | Mouse movement |
 | Exit             | ESC            |
+
+---
 
 ## 🗺️ Map Format (.cub)
 
@@ -77,6 +82,8 @@ C 225,30,0
 1111111
 ```
 
+---
+
 ## 📜 About MLX42
 
 This project uses MLX42, a modern OpenGL-based graphics library.
@@ -87,7 +94,6 @@ MLX42 official repository:
 https://github.com/codam-coding-college/MLX42
 
 ---
-
 
 ## 🔧 Build and Run
 
@@ -105,8 +111,6 @@ https://github.com/codam-coding-college/MLX42
 **4.** Run with your map
 
 ```./cub3d_bonus maps/map1.cub```
-
----
 
 ### 🔁 Rebuild
 

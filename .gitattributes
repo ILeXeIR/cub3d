@@ -1,4 +1,4 @@
 * text=auto eol=lf
 *.png binary
 *.jpeg binary
-MLX42/* linguist-vendored=true
+/MLX42 linguist-vendored

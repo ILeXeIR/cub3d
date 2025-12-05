@@ -23,8 +23,8 @@
 # include "libft.h"
 # include "MLX42.h"
 
-# define WIDTH 2400
-# define HEIGHT 1600
+# define WIDTH 1500
+# define HEIGHT 1000
 # define SPEED 0.05
 # define X 1
 # define Y 0
