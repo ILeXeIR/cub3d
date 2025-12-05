@@ -73,8 +73,8 @@ clean:
 
 fclean: clean
 	rm -f $(NAME) $(NAME_BONUS)
-	# make fclean -C $(LIBFT_DIR)
-	# rm -rf $(MLX_DIR)/build
+	make fclean -C $(LIBFT_DIR)
+	rm -rf $(MLX_DIR)/build
 
 re: fclean all
 
