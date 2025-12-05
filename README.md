@@ -21,6 +21,12 @@ This project was created as part of the Codam (42 Network) curriculum and comple
 
 ---
 
+## 🎮 Demo
+
+![Gameplay preview](docs/media/demo.gif)
+
+---
+
 ## 👥 Team
 
 Project built by a team of two students at Codam (42 Network): **Merel** and **me**
